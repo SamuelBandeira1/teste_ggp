@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palavra de hoje</title>
+<meta name="description" content="Encoste o celular no chaveiro Bíblia NFC e receba uma palavra da Bíblia.">
+<meta name="theme-color" content="#17171a">
+<link rel="preload" href="fontes/lora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="capa" id="capa">
+    <div class="moldura">
+      <p class="capa-titulo" id="capa-titulo">BÍBLIA</p>
+      <svg class="capa-cruz" viewBox="0 0 20 30" aria-hidden="true"><path d="M8 0h4v9h8v4h-8v17H8V13H0V9h8z"/></svg>
+      <p class="capa-sub" id="capa-sub">SAGRADA</p>
+    </div>
+  </header>
+
+  <main class="folha" id="folha">
+    <span class="fita" aria-hidden="true"></span>
+    <div id="conteudo" aria-live="polite"></div>
+    <p class="aviso" id="aviso" role="status" hidden></p>
+  </main>
+
+  <footer class="rodape">
+    <p id="rodape-demo" hidden>Modelo de demonstração: nomes, horários e botões são exemplo.</p>
+    <p>Texto bíblico: Bíblia Livre, de Diego Santos, Mario Sérgio e Marco Teles,
+      <a href="http://creativecommons.org/licenses/by/3.0/br/" rel="license noopener">licença CC BY 3.0 Brasil</a>,
+      com adaptações de pontuação, grafia e títulos dos salmos.</p>
+    <p class="marca">Chaveiro Bíblia NFC</p>
+  </footer>
+
+  <template id="t-palavra">
+    <section class="palavra">
+      <p class="data" data-campo="data"></p>
+      <h1 class="rotulo">Palavra de hoje</h1>
+      <blockquote class="versiculo">
+        <p data-campo="texto"></p>
+        <cite data-campo="ref"></cite>
+      </blockquote>
+      <div class="acoes">
+        <a class="botao botao-zap" data-acao="zap" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 1 1-3.6 13l-.3-.2-2.4.6.6-2.3-.2-.3A7 7 0 0 1 12 5z"/></svg>
+          Enviar no WhatsApp
+        </a>
+        <div class="acoes-linha">
+          <button class="botao botao-linha" data-acao="ouvir" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+            <span>Ouvir</span>
+          </button>
+          <button class="botao botao-linha" data-acao="outro" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.4A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4l-2.4 2.4z"/></svg>
+            Outra palavra
+          </button>
+        </div>
+      </div>
+      <p class="volte">Encoste o celular no chaveiro amanhã: tem uma palavra nova.</p>
+      <p class="sequencia" data-campo="sequencia" hidden></p>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

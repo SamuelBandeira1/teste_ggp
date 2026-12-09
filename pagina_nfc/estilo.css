@@ -1,0 +1,138 @@
+/* Página que o chaveiro Bíblia NFC abre. Mesma capa da peça (preto e dourado) e a página da Bíblia aberta. */
+@font-face { font-family: "Lora"; src: url("fontes/lora.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("fontes/lora-italico.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url("fontes/cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+:root {
+  --preto: #17171a;
+  --ouro: #d8b25a;
+  --ouro-escuro: #7a5c16;
+  --papel: #f8f2e4;
+  --papel-borda: #e7dcc4;
+  --tinta: #2b2622;
+  --tinta-suave: #5f564d;
+  --vinho: #8e1c24;
+  --verde: #157347;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; background: var(--preto); color: var(--tinta);
+  font-family: var(--sans); font-size: 17px; line-height: 1.5;
+}
+
+/* capa: igual à frente do chaveiro */
+.capa { padding: max(18px, env(safe-area-inset-top)) 18px 40px; }
+.moldura {
+  border: 1.5px solid var(--ouro); border-radius: 6px; padding: 20px 12px 18px;
+  text-align: center; color: var(--ouro);
+}
+.capa-titulo { margin: 0; font-family: "Cinzel", serif; font-weight: 700; font-size: 34px; letter-spacing: 5px; line-height: 1.1; }
+.capa-cruz { width: 15px; height: 22px; fill: var(--ouro); margin: 10px auto 8px; display: block; }
+.capa-logo { display: block; max-width: 64%; max-height: 64px; margin: 12px auto 6px; object-fit: contain; }
+.capa-sub { margin: 0; font-family: "Cinzel", serif; font-weight: 600; font-size: 13px; letter-spacing: 6px; }
+.capa-saudacao { margin: 8px 0 0; font-size: 15px; color: #e9dcb8; letter-spacing: 0.2px; }
+
+/* folha: a página aberta, com a fitinha marcando o dia */
+.folha {
+  position: relative; margin-top: -22px; background: var(--papel);
+  border-radius: 18px 18px 0 0; padding: 30px 22px 28px; min-height: 60vh;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35);
+}
+.fita {
+  position: absolute; top: 0; right: 30px; width: 18px; height: 64px; background: var(--vinho);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.data { margin: 0; font-size: 15px; color: var(--tinta-suave); }
+.rotulo {
+  margin: 4px 0 18px; font-family: "Cinzel", serif; font-weight: 700; font-size: 20px;
+  letter-spacing: 1.5px; color: var(--ouro-escuro);
+}
+.versiculo { margin: 0 0 24px; padding: 0; }
+.versiculo p {
+  margin: 0; font-family: "Lora", Georgia, serif; font-size: 25px; line-height: 1.45; color: var(--tinta);
+}
+.versiculo p::before { content: "“"; color: var(--ouro); font-size: 1.3em; line-height: 0; margin-right: 2px; }
+.versiculo p::after { content: "”"; color: var(--ouro); font-size: 1.3em; line-height: 0; margin-left: 2px; }
+.versiculo cite {
+  display: block; margin-top: 12px; font-style: normal; font-weight: 650; font-size: 16px;
+  letter-spacing: 0.3px; color: var(--ouro-escuro);
+}
+.versiculo.pequeno p { font-size: 20px; }
+
+.acoes { display: grid; gap: 12px; }
+.acoes-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.acoes-linha .botao:only-child { grid-column: 1 / -1; }
+.botao {
+  display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px;
+  padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 17px; font-weight: 650;
+  text-decoration: none; cursor: pointer; border: 0; -webkit-tap-highlight-color: transparent;
+}
+.botao svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.botao-zap { background: var(--verde); color: #fff; }
+.botao-linha { background: transparent; color: var(--tinta); border: 1.5px solid #c9bb9c; font-size: 16px; padding: 12px 10px; gap: 8px; }
+.botao-escuro { background: var(--preto); color: #f3e3b5; }
+.botao:focus-visible, a:focus-visible { outline: 3px solid #2d6cdf; outline-offset: 2px; }
+
+.volte { margin: 22px 0 0; font-size: 16px; color: var(--tinta-suave); text-align: center; }
+.sequencia {
+  margin: 10px auto 0; width: fit-content; padding: 6px 14px; border-radius: 999px;
+  background: #efe3c4; color: #5f4710; font-size: 15px; font-weight: 650;
+}
+
+/* lembrança de evento (batizado, primeira comunhão, crisma, casamento) */
+.lembranca { text-align: center; }
+.evento { margin: 0; font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; color: var(--ouro-escuro); }
+.nome { margin: 6px 0 2px; font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.1; }
+.data-evento { margin: 0; font-size: 16px; color: var(--tinta-suave); }
+.ornamento { display: flex; align-items: center; gap: 10px; margin: 20px 18px; color: var(--ouro); }
+.ornamento::before, .ornamento::after { content: ""; flex: 1; height: 1px; background: var(--ouro); }
+.ornamento svg { width: 11px; height: 16px; fill: currentColor; }
+.recado { margin: 0; font-family: "Lora", Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.5; }
+.assinatura { margin: 10px 0 22px; font-size: 16px; color: var(--tinta-suave); }
+.cartao {
+  margin: 0 0 14px; padding: 18px 18px 16px; border: 1px solid var(--papel-borda); border-radius: 14px;
+  background: #fffaf0; text-align: left;
+}
+.cartao-titulo { margin: 0 0 10px; font-family: "Cinzel", serif; font-weight: 700; font-size: 14px; letter-spacing: 1.5px; color: var(--ouro-escuro); }
+.separador { margin: 26px 0 18px; border: 0; border-top: 1px solid var(--papel-borda); }
+
+/* igreja ou ministério */
+.cultos { margin: 0; padding: 0; list-style: none; }
+.cultos li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--papel-borda); font-size: 17px; }
+.cultos li:last-child { border-bottom: 0; }
+.cultos b { font-weight: 650; }
+.lista { display: grid; gap: 10px; margin-top: 4px; }
+.item {
+  display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 14px; border-radius: 12px;
+  background: #fffaf0; border: 1px solid var(--papel-borda); color: var(--tinta); text-decoration: none;
+  font: inherit; font-size: 17px; font-weight: 600; text-align: left; width: 100%; cursor: pointer;
+}
+.item .icone {
+  width: 38px; height: 38px; border-radius: 10px; background: var(--preto); display: grid; place-items: center; flex: none;
+}
+.item .icone svg { width: 20px; height: 20px; fill: var(--ouro); }
+.item .seta { margin-left: auto; color: #b3a58a; font-size: 22px; }
+
+.aviso {
+  position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); margin: 0;
+  padding: 14px 16px; border-radius: 12px; background: var(--preto); color: #f3e3b5; font-size: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.rodape { padding: 22px 22px max(26px, env(safe-area-inset-bottom)); background: var(--papel); color: var(--tinta-suave); font-size: 13px; line-height: 1.5; }
+.rodape p { margin: 0 0 8px; }
+.rodape a { color: var(--tinta-suave); }
+.rodape .marca { margin-top: 12px; font-family: "Cinzel", serif; font-weight: 700; letter-spacing: 2px; color: var(--ouro-escuro); text-align: center; }
+
+.troca { animation: troca 0.35s ease; }
+@keyframes troca { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .troca { animation: none; } }
+
+@media (min-width: 600px) {
+  body { display: grid; justify-content: center; }
+  .capa, .folha, .rodape { width: 460px; }
+}

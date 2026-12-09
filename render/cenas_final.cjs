@@ -4,7 +4,7 @@
 const B = '../modelos/biblia_final/';
 const COR = {
   preto: '#17171a', marrom: '#4a2e1e', vinho: '#5f1b26', marinho: '#17223a', branco: '#efece4',
-  ouro: '#d8b25a', prata: '#c9ccd1', tag: '#3a7bd5', canal: '#e2702a', placa: '#2a2a2c',
+  ouro: '#d8b25a', prata: '#c9ccd1', azul: '#2f63a8', tag: '#3a7bd5', canal: '#e2702a', placa: '#2a2a2c',
 };
 const CENTRO = [15.4, 21, 3.8];    // centro da peça na posição de impressão (x, y, z)
 
@@ -158,3 +158,6 @@ module.exports = [
     },
   },
 ];
+
+// para outras cenas (catálogo) reaproveitarem a montagem
+module.exports.ajuda = { livro, argola, COR, CENTRO, FRENTE, VERSO, ARGOLA };

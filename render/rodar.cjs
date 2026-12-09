@@ -28,7 +28,7 @@ const cenas = require(path.resolve(arquivoCenas));
     await page.waitForTimeout(400);
     const erro = await page.evaluate(() => window.__error);
     if (erro) console.log(c.name, 'ERRO', erro);
-    await page.screenshot({ path: path.join(saida, c.name + '.png') });
+    await page.screenshot({ path: path.join(saida, c.name + '.png'), omitBackground: !!c.scene.transparente });
     console.log('ok', c.name);
     await ctx.close();
   }

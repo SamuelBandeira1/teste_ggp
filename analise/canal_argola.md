@@ -14,9 +14,11 @@ A argola de chaveiro (argola partida) tem duas voltas empilhadas, e as duas pass
 | 20 mm x fio 1.6 mm, volta de 0.8 mm | 0.51 mm | 2.76 mm | 1.6 mm (+0,2 de folga) | sim |
 | 20 mm x fio 2.0 mm, volta de 1.0 mm | 0.71 mm | 1.67 mm | 2.0 mm (+0,2 de folga) | não |
 | 22 mm x fio 1.6 mm, volta de 0.9 mm | 0.07 mm | 3.51 mm | 1.8 mm (+0,2 de folga) | sim |
+| 22 mm x fio 2.0 mm, volta de 1.0 mm | 0.08 mm | 3.17 mm | 2.0 mm (+0,2 de folga) | sim |
 | 25 mm x fio 2.0 mm, volta de 1.0 mm | 0.00 mm | 3.30 mm | 2.0 mm (+0,2 de folga) | sim |
 | 25 mm x fio 2.0 mm, volta de 1.2 mm | 0.00 mm | 3.30 mm | 2.4 mm (+0,2 de folga) | sim |
 | 25 mm x fio 2.5 mm, volta de 1.2 mm | 0.01 mm | 2.84 mm | 2.4 mm (+0,2 de folga) | sim |
+| 28 mm x fio 1.6 mm, volta de 0.9 mm | 0.07 mm | 3.51 mm | 1.8 mm (+0,2 de folga) | sim |
 | 28 mm x fio 2.0 mm, volta de 1.1 mm | 0.06 mm | 3.20 mm | 2.2 mm (+0,2 de folga) | sim |
 | 28 mm x fio 2.5 mm, volta de 1.3 mm | 0.05 mm | 2.77 mm | 2.6 mm (+0,2 de folga) | apertado |
 | 30 mm x fio 2.0 mm, volta de 1.1 mm | 0.65 mm | 1.89 mm | 2.2 mm (+0,2 de folga) | não |

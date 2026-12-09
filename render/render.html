@@ -42,6 +42,7 @@ const W = window.innerWidth, H = window.innerHeight;
 document.querySelector('#titulo h1').textContent = S.title || '';
 document.querySelector('#titulo p').textContent = S.subtitle || '';
 document.querySelector('#rodape').textContent = S.footer || '';
+if (S.transparente) document.body.style.background = 'transparent';   // recorte para montagem (cartão, post)
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true,
                                            preserveDrawingBuffer: true });
@@ -142,7 +143,12 @@ function telaPaisagem(titulo) {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
-function celular(p) {
+function carregaTextura(url) {
+  return new Promise((res, rej) => new THREE.TextureLoader().load(url, t => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t); }, undefined, rej));
+}
+
+async function celular(p) {
   // celular: L x W x E mm (padrão 160 x 75 x 8), tela na face +Z.
   // paisagem: true -> conteúdo deitado; gire o grupo 90° em Z para deitar o aparelho.
   const L = p.L || 160, Wd = p.W || 75, E = p.E || 8;
@@ -150,7 +156,8 @@ function celular(p) {
   const corpo = new THREE.Mesh(new RoundedBoxGeometry(Wd, L, E, 6, Math.min(4, E / 2 - 0.01)),
     new THREE.MeshStandardMaterial({ color: p.cor || '#2a2c31', roughness: 0.35, metalness: 0.6 }));
   corpo.castShadow = true; g.add(corpo);
-  const tex = p.paisagem ? telaPaisagem(p.titulo) : telaCanvas(p.tela || 'video');
+  const tex = p.imagem ? await carregaTextura(p.imagem)
+            : p.paisagem ? telaPaisagem(p.titulo) : telaCanvas(p.tela || 'video');
   const geo = p.paisagem ? new THREE.PlaneGeometry(L - 6, Wd - 5) : new THREE.PlaneGeometry(Wd - 5, L - 6);
   const tela = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.15, metalness: 0.0,
                                      emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55 }));
@@ -200,7 +207,7 @@ async function main() {
     if (obj.id) marcadores[obj.id] = { grupo, interno };
   }
   for (const c of S.phones || []) {
-    const ph = celular(c); aplicaPose(ph, c); scene.add(ph);
+    const ph = await celular(c); aplicaPose(ph, c); scene.add(ph);
   }
   const cam = new THREE.PerspectiveCamera(S.camera.fov || 28, W / H, 1, 5000);
   cam.position.set(...S.camera.position);

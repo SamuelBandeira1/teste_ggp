@@ -1,0 +1,51 @@
+{
+  "dia": {
+    "modo": "dia",
+    "titulo": "Palavra de hoje"
+  },
+  "batizado-miguel": {
+    "modo": "lembranca",
+    "demo": true,
+    "titulo": "Lembrança do Batizado do Miguel",
+    "evento": "Lembrança do Batizado",
+    "nome": "Miguel",
+    "data": "14 de dezembro de 2025",
+    "recado": "Obrigado por estar com a gente neste dia. Que Deus abençoe a sua casa como abençoou a nossa.",
+    "assinatura": "Ana e Pedro, pais do Miguel",
+    "versiculo": "Números 6:24-26",
+    "fotos": "#",
+    "palavraDoDia": false
+  },
+  "celula-natal": {
+    "modo": "lembranca",
+    "demo": true,
+    "titulo": "Natal da Célula Betel",
+    "evento": "Natal 2026",
+    "nome": "Célula Betel",
+    "recado": "Obrigada por cada quinta-feira deste ano. Que o Natal encha a sua casa da paz de Jesus.",
+    "assinatura": "Sua líder de célula",
+    "versiculo": "João 3:16",
+    "versiculoTitulo": "Versículo para este Natal"
+  },
+  "igreja-vida-nova": {
+    "modo": "igreja",
+    "demo": true,
+    "titulo": "Igreja Vida Nova",
+    "nome": "Igreja Vida Nova",
+    "saudacao": "Que bom ter você com a gente!",
+    "cultos": [
+      ["Domingo", "9h e 18h"],
+      ["Quarta", "19h30, oração"],
+      ["Sábado", "19h, jovens"]
+    ],
+    "links": [
+      {"rotulo": "Assistir ao culto ao vivo", "icone": "youtube", "demo": "Na versão da sua igreja, abre o canal no YouTube."},
+      {"rotulo": "Pedido de oração", "icone": "oracao", "demo": "Na versão da sua igreja, abre o WhatsApp da equipe de oração."},
+      {"rotulo": "Falar com a secretaria", "icone": "whatsapp", "demo": "Na versão da sua igreja, abre o WhatsApp da secretaria."},
+      {"rotulo": "Dízimos e ofertas (Pix)", "icone": "pix", "demo": "Na versão da sua igreja, copia a chave Pix."},
+      {"rotulo": "Como chegar", "icone": "mapa", "demo": "Na versão da sua igreja, abre o mapa com o endereço."}
+    ],
+    "marca": false,
+    "sequencia": false
+  }
+}
