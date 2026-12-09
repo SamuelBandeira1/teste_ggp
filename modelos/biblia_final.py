@@ -5,7 +5,8 @@ Mudanças pedidas pelo Samuel depois de imprimir o modelo dele:
 - desenho centralizado e margens iguais;
 - peça menor: capa de 30 x 42 mm e livro de 7,6 mm; por fora, com o bojo da lombada e o relevo
   do verso, 31 x 42 x 8 mm;
-- argola entra pela borda de cima, por um canal curvo escondido (sem furo na capa);
+- argola presa no canto de cima, do lado da lombada, como na peça azul do Samuel: entra por uma
+  boca na lombada e sai por outra na cabeça do livro, por um canal curto escondido (sem furo na capa);
 - impressão de face para baixo na placa texturizada: a capa sai com a textura da placa,
   sem passar ferro. Cruz, título e moldura viram cor embutida nas 3 primeiras camadas;
 - símbolo de NFC em relevo no verso.
@@ -57,11 +58,13 @@ BOLSO_D, BOLSO_H = 25.6, 0.4
 BOLSO_Z_IMP = 1.0        # fundo do bolso, medido da mesa (frente). Bolso de 1,0 a 1,4 mm
 PAUSA_Z = BOLSO_Z_IMP + BOLSO_H + 0.2   # topo da primeira camada que cobre o bolso: 1,6 mm
 
-# canal da argola: arco do mesmo raio da argola, entra e sai pela borda de cima
+# canal da argola no canto de cima, do lado da lombada: arco com o raio da argola que entra por uma
+# boca na lombada e sai por outra na cabeça do livro. O canto entre as bocas é o que a argola abraça.
 ARGOLA_D, ARGOLA_FIO = 25.0, 2.0
 R_ARG = (ARGOLA_D - ARGOLA_FIO) / 2      # 11,5 mm: raio da linha de centro do arame
-CORDA = 18.0             # distância entre as duas bocas do canal
-CANAL_R = 1.9            # meia largura do canal (3,8 mm): argolas de 22 a 28 mm (analise/canal_argola.md)
+BOCA_LOMBADA_Y = H - 7.5  # centro da boca da lombada: logo abaixo da nervura de cima (y 37,9)
+BOCA_CABECA_X = 5.5       # centro da boca da cabeça, medido da lombada (x = 0)
+CANAL_R = 1.9            # meia largura do canal (3,8 mm): argolas de 22 a 28 mm com fio de até 2 mm (analise/canal_argola.md)
 CANAL_PONTA = 2.3        # altura do teto acima do centro (canal de 4,2 mm de altura)
 BOCA_R = 2.35            # escareado das bocas (2,4 encostaria na face de baixo das páginas: malha não-manifold)
 
@@ -148,14 +151,30 @@ def gota_toro(r, ponta, cx, cy, zc):
     return toro.translate((cx, cy, 0))
 
 
-def canal_argola(cx):
-    y_face = H - SQ
-    cy = y_face + math.sqrt(R_ARG ** 2 - (CORDA / 2) ** 2)
-    zc = T / 2
+def geometria_canal():
+    """Centro da argola e arco do canal, a partir das duas bocas (desenho, no meio da espessura).
+    A boca da lombada fica no ponto mais saliente do bojo; a da cabeça, na face de cima das páginas."""
+    p1 = (-BOJO, BOCA_LOMBADA_Y)
+    p2 = (BOCA_CABECA_X, H - SQ)
+    mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
+    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+    corda = math.hypot(dx, dy)
+    h = math.sqrt(R_ARG ** 2 - (corda / 2) ** 2)
+    cx, cy = mx - dy / corda * h, my + dx / corda * h       # centro fora do canto (x menor, y maior)
+    canto = (-BOJO, H)
+    ponte = (R_ARG - CANAL_R) - math.hypot(canto[0] - cx, canto[1] - cy)
+    return {"centro": (cx, cy, T / 2), "boca_lombada": p1, "boca_cabeca": p2, "corda": corda,
+            "meio_angulo": math.asin(corda / 2 / R_ARG), "ponte_no_canto": ponte}
+
+
+def canal_argola():
+    g = geometria_canal()
+    cx, cy, zc = g["centro"]
     canal = gota_toro(CANAL_R, CANAL_PONTA, cx, cy, zc)
-    boca = gota_toro(BOCA_R, CANAL_PONTA + 0.4, cx, cy, zc).intersect(
-        caixa(-5, W + 5, y_face - 0.6, H + 30, -5, T + 5))
-    return canal.union(boca), (cx, cy, zc)
+    # escareado só no último trecho perto de cada face: cabeça (y alto) e lombada (x baixo)
+    perto = caixa(-5, W + 5, H - SQ - 0.6, H + 30, -5, T + 5).union(caixa(-30, 0.2, -5, H + 30, -5, T + 5))
+    boca = gota_toro(BOCA_R, CANAL_PONTA + 0.4, cx, cy, zc).intersect(perto)
+    return canal.union(boca), g
 
 
 def bolso_tag(cx, cy):
@@ -301,7 +320,7 @@ def montar():
     corpo = envelope_corpo()
     paginas = bloco_paginas()
     cx_massa = centro_de_massa_x(corpo.union(paginas))
-    canal, centro_argola = canal_argola(cx_massa)
+    canal, geo = canal_argola()
     bolso = bolso_tag(W / 2, H / 2)
     vazios = canal.union(bolso)
     corpo = corpo.cut(paginas).cut(vazios)
@@ -310,7 +329,8 @@ def montar():
     for s in frente.values():
         corpo = corpo.cut(s, clean=False)
     partes = {"corpo": corpo, "paginas": paginas, **frente, **arte_verso()}
-    info = {"cx_massa": cx_massa, "centro_argola": centro_argola, "canal": canal}
+    info = {"cx_massa": cx_massa, "centro_argola": geo["centro"], "geo_canal": geo, "canal": canal,
+            "envelope": envelope_corpo().union(bloco_paginas())}
     return partes, tag_solida(W / 2, H / 2), info
 
 
@@ -325,7 +345,7 @@ CORES = {"corpo": (0.07, 0.07, 0.08), "paginas": (0.07, 0.07, 0.08),
          "verso_nfc": (0.83, 0.66, 0.29)}
 
 
-def exportar(partes, tag, pasta, prefixo="biblia", canal=None):
+def exportar(partes, tag, pasta, prefixo="biblia", canal=None, envelope=None):
     os.makedirs(pasta, exist_ok=True)
     asm = cq.Assembly(name=prefixo)
     for nome, corpo in partes.items():
@@ -337,7 +357,7 @@ def exportar(partes, tag, pasta, prefixo="biblia", canal=None):
         asm.add(imp, name=nome, color=cq.Color(*CORES[nome]))
     exportar_stl(para_impressao(tag), os.path.join(pasta, f"{prefixo}_tag_so_para_render.stl"))
     if canal is not None:   # o vazio do canal, só para a imagem de raio-x
-        dentro = canal.intersect(caixa(-5, W + 5, -1, H, -5, T + 5))   # só o trecho dentro do livro
+        dentro = canal.intersect(envelope if envelope is not None else caixa(-5, W + 5, -1, H, -5, T + 5))
         exportar_stl(para_impressao(dentro), os.path.join(pasta, f"{prefixo}_canal_so_para_render.stl"))
     asm.save(os.path.join(pasta, f"{prefixo}.step"))
 
@@ -358,7 +378,10 @@ if __name__ == "__main__":
     partes, tag, info = montar()
     print("centro de massa x (desenho):", round(info["cx_massa"], 3))
     print("centro da argola (desenho):", tuple(round(v, 2) for v in info["centro_argola"]))
+    g = info["geo_canal"]
+    print(f"canal no canto: arco de {2 * math.degrees(g['meio_angulo']):.0f}° ({2 * g['meio_angulo'] * R_ARG:.1f} mm), "
+          f"corda {g['corda']:.2f} mm, ponte no canto {g['ponte_no_canto']:.2f} mm")
     resumo(partes)
-    exportar(partes, tag, os.path.join(AQUI, "biblia_final"), canal=info["canal"])
+    exportar(partes, tag, os.path.join(AQUI, "biblia_final"), canal=info["canal"], envelope=info["envelope"])
     print("pausa: antes da camada que termina em", PAUSA_Z, "mm")
     print("ok")

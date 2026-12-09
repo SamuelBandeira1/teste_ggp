@@ -1,14 +1,15 @@
 """
 Conta do canal da argola da Bíblia final.
 
-O canal é um "U" escondido: entra por uma boca na cabeça do livro, faz um arco com o mesmo
-raio da argola e sai pela outra boca. A seção é uma gota com a ponta para cima (na impressão),
-para o teto subir em 45° e imprimir sem suporte.
+O canal fica no canto de cima, do lado da lombada, como na peça azul do Samuel: entra por uma boca
+na lombada, faz um arco curto com o raio da argola e sai por uma boca na cabeça do livro. A argola
+abraça o canto. A seção é uma gota com a ponta para cima (na impressão), para o teto subir em 45° e
+imprimir sem suporte.
 
 Perguntas que a conta responde:
 1. Quais argolas cabem (diâmetro e fio), sabendo que a argola tem duas voltas empilhadas.
 2. Quanto as voltas precisam abrir para passar a argola (igual a colocar uma chave grossa).
-3. Quanta parede sobra entre o canal e a cabeça, e a ordem de grandeza da força para arrancar.
+3. Quanto material sobra no canto que a argola abraça, e a ordem de grandeza da força para arrancar.
 
 Rodar: python3 analise/canal_argola.py  ->  analise/canal_argola.md
 """
@@ -26,9 +27,8 @@ R = bf.R_ARG                 # raio do arco do canal (linha de centro)
 r = bf.CANAL_R               # raio da parte redonda da gota
 PONTA = bf.CANAL_PONTA       # altura do teto acima do centro
 ZC = bf.T / 2                # altura do centro do canal (impressão)
-Y_FACE = bf.H - bf.SQ        # face da cabeça (bloco de páginas), onde ficam as bocas
-CY = Y_FACE + math.sqrt(R ** 2 - (bf.CORDA / 2) ** 2)   # centro da argola, fora do livro
-ALFA = math.asin((bf.CORDA / 2) / R)                     # meio ângulo do arco dentro do livro
+GEO = bf.geometria_canal()   # bocas, centro da argola (fora do canto) e arco
+ALFA = GEO["meio_angulo"]    # meio ângulo do arco dentro do livro
 
 
 def secao_canal():
@@ -79,19 +79,22 @@ def main():
     sec = secao_canal()
     linhas = ["# Canal da argola: conta de encaixe", "",
               "Gerado por `analise/canal_argola.py` a partir das medidas de `modelos/biblia_final.py`.", "",
-              f"- Arco do canal: raio {R:.1f} mm na linha de centro, bocas a {bf.CORDA:.0f} mm uma da outra na cabeça do "
-              f"livro, arco de {2 * math.degrees(ALFA):.0f}° dentro da peça.",
+              f"- Arco do canal: raio {R:.1f} mm na linha de centro. Boca da lombada a {bf.H - GEO['boca_lombada'][1]:.1f} mm "
+              f"do topo do livro; boca da cabeça a {GEO['boca_cabeca'][0] - GEO['boca_lombada'][0]:.1f} mm da lombada. "
+              f"Corda de {GEO['corda']:.1f} mm e arco de {2 * math.degrees(ALFA):.0f}° ({2 * ALFA * R:.1f} mm) dentro da peça.",
               f"- Seção: gota de {2 * r:.1f} mm de largura e {r + PONTA:.1f} mm de altura (ponta para cima na impressão), "
               f"centro a {ZC:.1f} mm da mesa.", ""]
 
     # 1. tabela de argolas: diâmetro externo D, largura do fio w (radial), espessura de cada volta t
     linhas += ["## Que argola cabe", "",
                "A argola de chaveiro (argola partida) tem duas voltas empilhadas, e as duas passam pelo canal. "
-               "A conta põe o centro da argola no melhor lugar e mede o pior ponto do arco.", "",
+               "A conta põe o centro da argola no melhor lugar e mede o pior ponto do arco. Como o arco no canto é "
+               "curto, argola de outro diâmetro desvia pouco dele.", "",
                "| Argola (diâmetro externo x fio) | Desvio do arco | Altura livre no canal | Duas voltas precisam de | Cabe? |",
                "|---|---|---|---|---|"]
-    casos = [(22, 1.6, 0.9), (25, 2.0, 1.0), (25, 2.0, 1.2), (25, 2.5, 1.2), (28, 2.0, 1.1), (30, 2.0, 1.1),
-             (30, 2.5, 1.3), (32, 2.2, 1.2), (25, 1.6, 1.6)]
+    casos = [(20, 1.6, 0.8), (20, 2.0, 1.0), (22, 1.6, 0.9), (25, 2.0, 1.0), (25, 2.0, 1.2), (25, 2.5, 1.2),
+             (28, 2.0, 1.1), (28, 2.5, 1.3), (30, 2.0, 1.1), (30, 2.5, 1.3), (32, 2.2, 1.2), (35, 2.5, 1.3),
+             (25, 1.6, 1.6)]
     for D, w, t in casos:
         r_arg = (D - w) / 2
         dev, _ = desvio_radial(r_arg)
@@ -123,19 +126,20 @@ def main():
                "- Recomendação: passar pelo verso, onde um risco fica no preto e não no dourado da frente. "
                "Com abridor de argola (ou unha/moeda), como uma chave de 2,5 mm de espessura.", ""]
 
-    # 3. parede entre o canal e a cabeça e força (ordem de grandeza)
-    parede_meio = Y_FACE - (CY - (R - r))
+    # 3. canto que a argola abraça e força (ordem de grandeza)
+    ponte = GEO["ponte_no_canto"]
     comp_arco = 2 * ALFA * R
     chapa_baixo = ZC - r                    # capa por baixo do canal
     chapa_cima = bf.T - (ZC + PONTA)        # capa por cima do canal
     area_cis = comp_arco * (chapa_baixo + chapa_cima)
     tau = 15.0                              # MPa, cisalhamento no plano da camada, PLA impresso (conservador)
     linhas += ["## Parede e força", "",
-               f"- Parede entre o canal e a cabeça do livro: {parede_meio:.1f} mm no meio, afinando até as bocas.",
-               f"- Essa parede é presa às capas por cima ({chapa_cima:.1f} mm) e por baixo ({chapa_baixo:.1f} mm) ao longo de "
+               f"- Canto que a argola abraça: {ponte:.1f} mm de material entre o canal e a quina (lombada com cabeça), "
+               "afinando até as bocas.",
+               f"- Esse canto é preso às capas por cima ({chapa_cima:.1f} mm) e por baixo ({chapa_baixo:.1f} mm) ao longo de "
                f"{comp_arco:.0f} mm de arco: {area_cis:.0f} mm² trabalhando no plano das camadas.",
                f"- Ordem de grandeza da força para arrancar: {area_cis:.0f} mm² x {tau:.0f} MPa = {area_cis * tau:.0f} N "
-               f"(~{area_cis * tau / 9.81:.0f} kgf). Conta grosseira, só para saber que a parede não é o elo fraco: "
+               f"(~{area_cis * tau / 9.81:.0f} kgf). Conta grosseira, só para saber que o canto não é o elo fraco: "
                "a argola de aço abre antes. Puxão de bolso fica na casa de dezenas de newtons.",
                "- A força puxa no plano das camadas (a argola fica deitada como a capa), que é a direção forte da peça "
                "impressa. Furo de cima para baixo puxaria pela emenda entre camadas.", ""]

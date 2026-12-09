@@ -36,3 +36,7 @@ Achados sobre o que falta: 6 de 16 (personalização, página do NFC, custo do t
 Conferido: caixa envolvente e malhas das 7 partes, os dois 3MF relidos (partes e filamentos), o G-code do PrusaSlicer (pausa, pontes e tempo até a pausa), a imagem de traços finos, a conta do canal da argola, o guia, `docs/05` e as imagens enviadas.
 
 Sem verificar: comportamento do Bambu Studio, impressão de verdade, leitura do NFC, argola real e a cor do dourado com a textura da placa. Tudo isso cai no teste da primeira peça.
+
+## Mudança depois do conselho
+
+09/12/2026, a pedido do Samuel, com a foto da peça azul dele: o furo da argola saiu do meio da cabeça do livro (canal em U) e foi para o canto de cima, do lado da lombada. Refeitos a conta do canal, o fatiamento, os dois 3MF, os renders, o guia e o `docs/05`. Números que mudaram: além das argolas de 22 a 28 mm, agora cabe também a de 20 mm com fio fino; canto de 4,1 mm segurando a argola (antes parede de 2,4 mm), 5,2 a 5,5 g por peça, placa de 12 em 2h06 só em preto, pausa com uns 28% do tempo da placa. Os achados acima continuam valendo; o da pausa "em 35 a 45 min" segue de pé com os números novos.

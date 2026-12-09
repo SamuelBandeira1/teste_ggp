@@ -25,8 +25,9 @@ function livro(capa, detalhe, o = {}) {
   return partes;
 }
 
-// argola de 25 mm (duas voltas de arame) passando pelo canal; centro na posição de impressão
-const ARGOLA = [15.54, 48.56, 3.8];
+// argola de 25 mm (duas voltas de arame) passando pelo canal do canto; centro na posição de impressão
+// (fora do canto da lombada com a cabeça; ver geometria_canal() em modelos/biblia_final.py)
+const ARGOLA = [35.41, 45.035, 3.8];
 function argola() {
   return [
     { r: 11.5, fio: 0.55, position: [ARGOLA[0], ARGOLA[1], ARGOLA[2] - 0.5] },
@@ -48,7 +49,7 @@ module.exports = [
                 'O dourado fica embutido e rente, e a frente toda pega a textura da placa, sem passar ferro.',
       footer: rodape,
       objects: [{ id: 'b', ...FRENTE, parts: livro(COR.preto, COR.ouro), rings: argola() }],
-      camera: { position: [0, 160, 34], target: [0, 0, -11], fov: 31 },
+      camera: { position: [-8.5, 160, 36], target: [-8.5, 0, -9], fov: 31 },
     },
   },
   {
@@ -59,7 +60,7 @@ module.exports = [
                 'Moldura em relevo preto no preto.',
       footer: rodape,
       objects: [{ id: 'b', ...VERSO, parts: livro(COR.preto, COR.ouro), rings: argola() }],
-      camera: { position: [0, 160, 34], target: [0, 0, -11], fov: 31 },
+      camera: { position: [8.5, 160, 36], target: [8.5, 0, -9], fov: 31 },
     },
   },
   {
@@ -67,7 +68,7 @@ module.exports = [
     scene: {
       title: 'Bíblia NFC: lombada e páginas',
       subtitle: 'Lombada arredondada com duas nervuras, páginas com vincos e cantos arredondados. ' +
-                'A argola sai da cabeça do livro, sem furo aparente na capa.',
+                'A argola fica no canto de cima: entra pela lombada e sai na cabeça do livro, sem furo na capa.',
       footer: rodape,
       objects: [{ id: 'b', ...FRENTE, parts: livro(COR.preto, COR.ouro), rings: argola() }],
       camera: { position: [-78, 70, 92], target: [0, 0, -6], fov: 30 },
@@ -89,32 +90,37 @@ module.exports = [
     name: 'final_raiox',
     scene: {
       title: 'Por dentro: canal da argola e tag',
-      subtitle: 'Capa transparente só na imagem. A argola passa por um canal em U escondido; ' +
-                'a tag fica num bolso perto da frente.',
+      subtitle: 'Capa transparente só na imagem. A argola passa por um canal curto escondido no canto; ' +
+                'a tag fica num bolso perto da frente, longe do metal.',
       footer: rodape,
       objects: [{ id: 'b', ...FRENTE,
                   parts: livro('#8d8a86', COR.ouro, { corpo: translucido, paginas: translucido,
                     versoMoldura: translucido, versoNfc: translucido, detalhe: { opacity: 0.35, castShadow: false },
                     tag: true, canal: true }),
                   rings: argola() }],
-      camera: { position: [0, 160, 34], target: [0, 0, -11], fov: 31 },
+      camera: { position: [-8.5, 160, 36], target: [-8.5, 0, -9], fov: 31 },
       labels: [
-        { ref: 'b', at: [8.9, 39.1, 3.8], title: 'Canal em U escondido',
-          text: 'a argola entra por uma boca na cabeça do livro e sai pela outra, deitada como a capa', dx: 90, dy: -60 },
-        { ref: 'b', at: [22, 16, 1.1], title: 'Tag NFC de 25 mm', text: 'num bolso a 1 mm da frente; pausa em 1,60 mm', dx: 120, dy: 40 },
-        { ref: 'b', at: [15.5, 40.2, 3.8], title: 'Parede de 2,4 mm',
-          text: 'presa nas duas capas; a argola puxa no sentido forte das camadas', dx: -390, dy: -40 },
+        { ref: 'b', at: [26.92, 37.28, 3.8], title: 'Canal curto no canto',
+          text: 'a argola entra pela lombada e sai na cabeça do livro, deitada como a capa', dx: 150, dy: -40 },
+        { ref: 'b', at: [12, 14, 1.1], title: 'Tag NFC de 25 mm', text: 'num bolso a 1 mm da frente; pausa em 1,60 mm', dx: 140, dy: 60 },
+        { ref: 'b', at: [29.1, 40.88, 3.8], title: 'Canto de 4,1 mm',
+          text: 'preso nas duas capas; a argola puxa no sentido forte das camadas', dx: -330, dy: 150 },
       ],
     },
   },
   {
     name: 'final_cabeca',
     scene: {
-      title: 'O furo lateral: duas bocas na cabeça do livro',
-      subtitle: 'Nada atravessa a capa. A argola de 25 mm entra numa boca, corre por dentro e sai na outra.',
+      title: 'O furo no canto: uma boca na lombada, outra na cabeça',
+      subtitle: 'Nada atravessa a capa. A argola de 25 mm entra pela lombada, contorna o canto por dentro ' +
+                'e sai na cabeça do livro.',
       footer: rodape,
       objects: [{ id: 'b', ...FRENTE, parts: livro(COR.preto, COR.ouro), rings: argola() }],
-      camera: { position: [-36, 50, -100], target: [-2, 0, -17], fov: 31 },
+      camera: { position: [-78, 48, -66], target: [-12, 2, -17], fov: 30 },
+      labels: [
+        { ref: 'b', at: [30.8, 34.5, 3.8], title: 'Boca na lombada', text: 'logo abaixo da nervura de cima', dx: 210, dy: 50 },
+        { ref: 'b', at: [24.5, 41.4, 3.8], title: 'Boca na cabeça', text: 'entre as duas capas, no topo das páginas', dx: -470, dy: 10 },
+      ],
     },
   },
   {

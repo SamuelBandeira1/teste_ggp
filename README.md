@@ -19,7 +19,7 @@ Trabalho sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alterna
 
 ## Modelos
 
-- `modelos/biblia_final.py`: Bíblia NFC final, impressa de frente para a placa, com canal escondido para a argola e símbolo NFC no verso. Medidas no topo do arquivo. Gera `modelos/biblia_final/` (uma STL por cor, já na posição de impressão, e o STEP).
+- `modelos/biblia_final.py`: Bíblia NFC final, impressa de frente para a placa, com canal escondido para a argola no canto (entra pela lombada e sai na cabeça do livro) e símbolo NFC no verso. Medidas no topo do arquivo. Gera `modelos/biblia_final/` (uma STL por cor, já na posição de impressão, e o STEP).
 - `modelos/tipografia.py` e `modelos/fontes/`: texto em 3D com a fonte Cinzel (licença OFL, uso comercial livre).
 - `modelos/c1_biblia_bolso.py`: conceito 1, Bíblia de bolso com NFC (chaveiro).
 - `modelos/c2_chaveiro_suporte.py`: conceito 2, chaveiro que vira suporte de celular em paisagem.
@@ -34,7 +34,7 @@ Os modelos usam CadQuery. Rodar, por exemplo: `python3 modelos/c2_chaveiro_supor
 - `analise/estabilidade_suporte.py` e `.md`: conta de estabilidade do suporte de celular (rodada 1). Rodar `python3 analise/estabilidade_suporte.py > analise/estabilidade_suporte.md`.
 - `analise/estabilidade_conceitos.py` e `.md`: conta de estabilidade do C2 e do C3 com três celulares, incluindo o C2 de lado (rodada 2). Rodar `python3 analise/estabilidade_conceitos.py > analise/estabilidade_conceitos.md`.
 - `analise/tracos_finos.py`: o que some da arte da Bíblia final com linha de 0,42 e 0,50 mm. Gera `.md` e `.png`.
-- `analise/canal_argola.py`: que argolas cabem no canal, quanto abrem para entrar e a parede da cabeça do livro. Gera `analise/canal_argola.md`.
+- `analise/canal_argola.py`: que argolas cabem no canal do canto, quanto abrem para entrar e quanto material segura a argola. Gera `analise/canal_argola.md`.
 - `analise/fatiar_prusa.py`: fatia a Bíblia final no PrusaSlicer (o Bambu Studio não roda aqui) e confere pausa, pontes, trocas de cor, gramas e tempo. Gera `analise/fatiamento.md` e as imagens das camadas.
 
 ## Prints

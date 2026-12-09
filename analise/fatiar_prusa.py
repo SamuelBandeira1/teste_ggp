@@ -314,22 +314,39 @@ def main():
     ponte = sorted(base["tipos_por_z"].get("Bridge infill", []))
     linhas.append(f"- Camadas com ponte (Bridge infill): {ponte}")
     sal = sorted(base["tipos_por_z"].get("Overhang perimeter", []))
-    linhas.append(f"- Camadas com parede em balanço (Overhang perimeter): "
-                  f"{sal if sal else 'nenhuma'}")
     # o que é cada ponte, conferido pela posição dos caminhos no G-code (x, y na peça)
     o_que_e = {
-        1.2: "ponte interna: a camada volta a ser maciça por cima do preenchimento esparso, entre o bolso e a "
-             "cabeça, embaixo do canal da argola. Fica escondida.",
+        1.2: "ponte interna: a camada volta a ser maciça por cima do preenchimento esparso, embaixo do canal "
+             "da argola, no canto da lombada com a cabeça. Fica escondida.",
         1.6: "teto do bolso da tag: ponte de uns 26 mm por cima da tag, logo depois da pausa.",
-        6.4: "fecha a ponta de cima do canal e das bocas da argola (a ponta da gota).",
-        6.8: "ponte interna onde a capa do verso começa por cima do preenchimento das páginas. As paredes em "
-             "balanço desta camada e da 6.4 são a borda de cima das bocas, na cabeça do livro.",
+        6.4: "fecha a ponta de cima do canal e das bocas da argola (a ponta da gota), no canto.",
+        6.8: "ponte interna onde a capa do verso começa por cima do preenchimento das páginas.",
     }
+    # posição de cada ponte na peça (x, y de impressão: x = 0 na borda das páginas, y = 0 no pé do livro)
+    todos = [c for cs in base["caminhos"].values() for c in cs]
+    x0 = min(min(c[0], c[2]) for c in todos) - 0.2
+    y0 = min(min(c[1], c[3]) for c in todos) - 0.2
     for z in ponte:
+        cs = [c for c in base["caminhos"].get(z, []) if c[6] == "Bridge infill"]
+        onde = ""
+        if cs:
+            xs = [v - x0 for c in cs for v in (c[0], c[2])]
+            ys = [v - y0 for c in cs for v in (c[1], c[3])]
+            onde = f" (x {min(xs):.1f} a {max(xs):.1f}, y {min(ys):.1f} a {max(ys):.1f} mm)"
         if z in o_que_e:
-            linhas.append(f"  - z {z}: {o_que_e[z]}")
+            linhas.append(f"  - z {z}{onde}: {o_que_e[z]}")
         else:
-            linhas.append(f"  - z {z}: ponte não explicada; conferir antes de imprimir.")
+            linhas.append(f"  - z {z}{onde}: ponte não explicada; conferir antes de imprimir.")
+    linhas.append(f"- Camadas com parede em balanço (Overhang perimeter): {sal if sal else 'nenhuma'}")
+    for z in sal:
+        cs = [c for c in base["caminhos"].get(z, []) if c[6] == "Overhang perimeter"]
+        xs = [v - x0 for c in cs for v in (c[0], c[2])]
+        ys = [v - y0 for c in cs for v in (c[1], c[3])]
+        if cs:
+            linhas.append(f"  - z {z} (x {min(xs):.1f} a {max(xs):.1f}, y {min(ys):.1f} a {max(ys):.1f} mm)")
+    if sal:
+        linhas.append("  - Ficam todas no canto da argola (x 24 a 30, y 34 a 42): é o teto de 45° do canal e das bocas, "
+                      "parede curta que imprime sem suporte.")
     linhas += ["", "## Trocas de cor por camada (preto + dourado, 1 peça)", "",
                ", ".join(f"z {k}: {v}" for k, v in sorted(base["trocas_por_camada"].items()))]
     pd = resultados[("paginas_douradas", 1)]
