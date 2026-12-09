@@ -1,6 +1,6 @@
 # Produto com NFC impresso em 3D
 
-Trabalho em andamento sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alternativas, para imprimir numa Bambu Lab A1 Combo com AMS lite.
+Trabalho sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alternativas, para imprimir numa Bambu Lab A1 Combo com AMS lite. A versão final pronta para imprimir é a Bíblia NFC: comece por `docs/05-biblia-final.md` e `producao/GUIA_IMPRESSAO.md`.
 
 ## Documentos
 
@@ -8,9 +8,19 @@ Trabalho em andamento sobre o chaveiro com NFC (suporte de celular, apontador, N
 - `docs/02-conceitos-rodada-2.md`: diagnóstico do seu modelo, os três conceitos, top 7 e veredito do conselho crítico, guia do teste impresso e o mínimo da página do NFC (rodada 2). Comece por aqui.
 - `docs/03-conselho-rodada-2.md`: ata completa do conselho crítico da rodada 2, com os 31 achados.
 - `docs/04-validacao-c2-e-aposta.md`: o C2 comparado com cada falha do seu modelo, o que ainda não está validado e a aposta de produto, com o teste que a confirma ou derruba.
+- `docs/05-biblia-final.md`: a Bíblia NFC final, o que mudou em relação à sua peça, como ela é feita, o que foi conferido e o que falta testar.
+- `docs/06-conselho-biblia-final.md`: conselho crítico da versão final, com os achados e o que foi corrigido.
+
+## Produção
+
+- `producao/GUIA_IMPRESSAO.md`: passo a passo no Bambu Studio para o Ricardo, teste da primeira peça e plano B.
+- `producao/biblia_nfc_A1.3mf`: Bíblia NFC com as 7 partes já ligadas ao filamento 1 (preto) ou 2 (dourado). `producao/biblia_nfc_A1_paginas_douradas.3mf`: variação com páginas douradas.
+- `producao/gerar_3mf_bambu.py`: gera os dois 3MF a partir das STLs (`python3 producao/gerar_3mf_bambu.py` e `--paginas-douradas`).
 
 ## Modelos
 
+- `modelos/biblia_final.py`: Bíblia NFC final, impressa de frente para a placa, com canal escondido para a argola e símbolo NFC no verso. Medidas no topo do arquivo. Gera `modelos/biblia_final/` (uma STL por cor, já na posição de impressão, e o STEP).
+- `modelos/tipografia.py` e `modelos/fontes/`: texto em 3D com a fonte Cinzel (licença OFL, uso comercial livre).
 - `modelos/c1_biblia_bolso.py`: conceito 1, Bíblia de bolso com NFC (chaveiro).
 - `modelos/c2_chaveiro_suporte.py`: conceito 2, chaveiro que vira suporte de celular em paisagem.
 - `modelos/c3_atril_mesa.py`: conceito 3, atril de mesa com NFC, celular em retrato. Gera também o cupom de teste do berço.
@@ -23,10 +33,14 @@ Os modelos usam CadQuery. Rodar, por exemplo: `python3 modelos/c2_chaveiro_supor
 
 - `analise/estabilidade_suporte.py` e `.md`: conta de estabilidade do suporte de celular (rodada 1). Rodar `python3 analise/estabilidade_suporte.py > analise/estabilidade_suporte.md`.
 - `analise/estabilidade_conceitos.py` e `.md`: conta de estabilidade do C2 e do C3 com três celulares, incluindo o C2 de lado (rodada 2). Rodar `python3 analise/estabilidade_conceitos.py > analise/estabilidade_conceitos.md`.
+- `analise/tracos_finos.py`: o que some da arte da Bíblia final com linha de 0,42 e 0,50 mm. Gera `.md` e `.png`.
+- `analise/canal_argola.py`: que argolas cabem no canal, quanto abrem para entrar e a parede da cabeça do livro. Gera `analise/canal_argola.md`.
+- `analise/fatiar_prusa.py`: fatia a Bíblia final no PrusaSlicer (o Bambu Studio não roda aqui) e confere pausa, pontes, trocas de cor, gramas e tempo. Gera `analise/fatiamento.md` e as imagens das camadas.
 
 ## Prints
 
+- `prints/biblia_final/`: renders da Bíblia NFC final e a comparação com a sua peça (`antes_e_agora.png`).
 - `prints/proposta/`: a proposta em uma imagem e a comparação do seu suporte com o C2.
 - `prints/conceitos/`: renders dos três conceitos e do cupom.
 - `prints/benchmark/`: ZOX e Logos Tap, referências da rodada 1.
-- `render/`: página em three.js e roteiro que gera os prints. Precisa de `npm install` dentro de `render/` e de um servidor local na raiz do repositório (`python3 -m http.server 8765 --bind 127.0.0.1`). Depois: `node render/rodar.cjs render/cenas_c1.cjs prints/conceitos`.
+- `render/`: página em three.js e roteiro que gera os prints. Precisa de `npm install` dentro de `render/` e de um servidor local na raiz do repositório (`python3 -m http.server 8765 --bind 127.0.0.1`). Depois: `node render/rodar.cjs render/cenas_c1.cjs prints/conceitos`. Para a Bíblia final: `node render/rodar.cjs render/cenas_final.cjs prints/biblia_final` (a placa da mesa vem de `render/placa_render.stl`).
