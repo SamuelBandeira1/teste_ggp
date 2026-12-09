@@ -16,7 +16,7 @@ Veredito: **COM RESSALVAS.** Dois achados eram bloqueantes e já foram corrigido
 | 4 | 3MF (Cético) | Nunca foi aberto no Bambu Studio, que não roda aqui | Formato montado a partir do código do Bambu Studio (`bbs_3mf.cpp`); relido pelo script e aberto no PrusaSlicer | Passo 3 do guia confere as 7 partes; plano B com as STLs | não | ressalva |
 | 5 | Pausa (Advogado) | Placa sem pausa sai com 12 peças sem NFC, e o 3MF não leva a pausa | Bambu Studio só carrega pausa de 3MF com perfil completo (`Plater.cpp`) | Quadro "três coisas que não podem faltar" no topo do guia; projeto salvo leva a pausa | não | corrigido |
 | 6 | Modelo (Visão de Fora e Lente do Cliente) | Não tem campo para nome de igreja, evento ou data, que é onde a aposta de venda põe o dinheiro (`docs/04`) | Texto do verso é fixo | Próxima rodada: linha de texto personalizável no verso | não | falta |
-| 7 | Conteúdo do NFC (Visão de Fora) | A página que a tag abre ainda não existe. ZOX e Logos Tap vendem justamente o conteúdo que muda. | `docs/02` lista o mínimo da página; nada construído | Link de redirecionamento do Samuel (achado 2) e a página como próxima entrega | não | falta |
+| 7 | Conteúdo do NFC (Visão de Fora) | A página que a tag abre ainda não existe, e é o conteúdo que as referências vendem: versículo novo a cada toque na ZOX, página com versículo, devocional e oração na Logos Tap (`docs/01`) | `docs/02` lista o mínimo da página; nada construído | Link de redirecionamento do Samuel (achado 2) e a página como próxima entrega | não | falta |
 
 ## Os outros achados
 

@@ -5,7 +5,7 @@ Trabalho sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alterna
 ## Documentos
 
 - `docs/01-ficha-critica-plano.md`: ficha do pedido, leitura crítica da ideia, direções possíveis, plano e benchmark (rodada 1).
-- `docs/02-conceitos-rodada-2.md`: diagnóstico do seu modelo, os três conceitos, top 7 e veredito do conselho crítico, guia do teste impresso e o mínimo da página do NFC (rodada 2). Comece por aqui.
+- `docs/02-conceitos-rodada-2.md`: diagnóstico do seu modelo, os três conceitos, top 7 e veredito do conselho crítico, guia do teste impresso e o mínimo da página do NFC (rodada 2).
 - `docs/03-conselho-rodada-2.md`: ata completa do conselho crítico da rodada 2, com os 31 achados.
 - `docs/04-validacao-c2-e-aposta.md`: o C2 comparado com cada falha do seu modelo, o que ainda não está validado e a aposta de produto, com o teste que a confirma ou derruba.
 - `docs/05-biblia-final.md`: a Bíblia NFC final, o que mudou em relação à sua peça, como ela é feita, o que foi conferido e o que falta testar.
