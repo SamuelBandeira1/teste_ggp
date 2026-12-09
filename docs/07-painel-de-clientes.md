@@ -132,6 +132,13 @@ O painel não substitui gente de verdade com a peça na mão. O teste que respon
 
 Lembrancinha de célula ainda dá para este Natal só se o domínio for ao ar esta semana: no perfil da Kelly, a encomenda precisa chegar até 20/12.
 
+## O que falta de cada pessoa
+
+- **Samuel:** domínio e onde hospedar; WhatsApp de ajuda para o cartão; se vende com CNPJ e nota fiscal (o Pastor Daniel do painel só compra com nota e 3 orçamentos); manter a Bíblia Livre ou cotar ARA e NAA com a Sociedade Bíblica do Brasil; se entra a linha católica; por quanto tempo garante a página no ar (o pastor pediu pelo menos 2 anos e poder tirar do ar em horas).
+- **Ricardo:** a primeira peça impressa e os números da primeira placa (tempo no Bambu, gramas de cada cor, purga, peças perdidas, minutos de mão de obra); preço dos rolos preto, dourado, branco e azul, e da argola; se o NFC lê com o molho de chaves pendurado; foto da peça na mão e vídeo da argola entrando.
+- **Matheus:** 3 igrejas e 2 lojas para levar a peça na mão; cotação de tag NTAG213 para 500 e 1.000 unidades, com até 0,4 mm de espessura; cotação da gráfica para o cartão (couché de 300 g, frente e verso) e do saquinho de organza de 10 × 15 cm.
+- **Vitu:** fotos reais da peça quando ela sair, para trocar os renders. A Kelly e a Luana pediram foto de verdade, não render.
+
 ## Conselho sobre esta entrega
 
 Modo padrão, com Cético e Lente do Cliente, sobre o que foi montado: este documento, o cartão, a página e as mudanças no guia. Critério: você entende o que o painel achou, sabe o que criar e o que trazer, e o cartão imprime assim que houver domínio.

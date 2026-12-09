@@ -1,6 +1,6 @@
 # Produto com NFC impresso em 3D
 
-Trabalho sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alternativas, para imprimir numa Bambu Lab A1 Combo com AMS lite. A versão final pronta para imprimir é a Bíblia NFC: comece por `docs/05-biblia-final.md` e `producao/GUIA_IMPRESSAO.md`. O que os clientes simulados acharam, a conta de preço contra custo e o que fazer a seguir estão em `docs/07-painel-de-clientes.md`.
+Trabalho sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alternativas, para imprimir numa Bambu Lab A1 Combo com AMS lite. A versão final pronta para imprimir é a Bíblia NFC: comece por `docs/05-biblia-final.md` e `producao/GUIA_IMPRESSAO.md`. O que os clientes simulados acharam, a conta de preço contra custo e o que fazer a seguir estão em `docs/07-painel-de-clientes.md`. Para rodar no seu computador, veja a última seção. O `CLAUDE.md` resume para o Claude Code onde o trabalho parou.
 
 ## Documentos
 
@@ -54,3 +54,16 @@ Os modelos usam CadQuery. Rodar, por exemplo: `python3 modelos/c2_chaveiro_supor
 - `prints/conceitos/`: renders dos três conceitos e do cupom.
 - `prints/benchmark/`: ZOX e Logos Tap, referências da rodada 1.
 - `render/`: página em three.js e roteiro que gera os prints. Precisa de `npm install` dentro de `render/` e de um servidor local na raiz do repositório (`python3 -m http.server 8765 --bind 127.0.0.1`). Depois: `node render/rodar.cjs render/cenas_c1.cjs prints/conceitos`. Para a Bíblia final: `node render/rodar.cjs render/cenas_final.cjs prints/biblia_final` (a placa da mesa vem de `render/placa_render.stl`). Para o catálogo: `node render/rodar.cjs render/cenas_catalogo.cjs prints/catalogo` (o cartão de banco da foto de escala vem de `render/cartao_render.stl` e `render/cartao_chip_render.stl`; a tela do celular usa `prints/pagina_nfc/tela_palavra_do_dia.png`).
+
+## Rodar no seu computador
+
+Rodou com Python 3.13 e Node 22. Na raiz do repositório:
+
+```
+pip install -r requirements.txt
+npm install
+npm install --prefix render
+npx playwright install chromium
+```
+
+No Windows, troque `python3` por `python` nos comandos deste arquivo. O PrusaSlicer só é preciso para `analise/fatiar_prusa.py`.

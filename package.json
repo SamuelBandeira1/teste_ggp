@@ -1,0 +1,8 @@
+{
+  "name": "biblia-nfc",
+  "private": true,
+  "description": "Playwright para os renders, o PDF do cartão e os prints da página do NFC. O three.js fica em render/package.json.",
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
