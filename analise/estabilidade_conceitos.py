@@ -73,6 +73,29 @@ def tabela(titulo, retrato, h0, r, m_peca, x_peca, nota):
     print()
 
 
+def tabela_lateral(c2, m_peca, z_peca):
+    """C2 é uma placa de ESP mm em pé: de lado, a base tem só ESP de largura.
+    Compara a inclinação lateral em que o conjunto tombaria (centro de massa passa da
+    borda da base) com a inclinação em que a quina do celular encosta na mesa e vira apoio."""
+    b2 = c2.ESP / 2
+    print("## Conceito 2 de lado: a placa de 6 mm aguenta?\n")
+    print(f"A base do chaveiro tem {br(c2.ESP, 0)} mm de largura e o canto do berço fica a {br(c2.H0, 0)} mm da mesa. "
+          "Se o celular pender para um lado, ele tomba quando o centro de massa passa da borda da base. "
+          "Antes disso, a ponta do celular encosta na mesa e vira um segundo apoio.\n")
+    print("| Celular | Tombaria de lado com | A ponta encosta na mesa com | Fica reto se o centro do celular estiver a até |")
+    print("|---|---|---|---|")
+    for nome, H, Wd, t, m in CELULARES:
+        z_cel = c2.H0 + (Wd / 2) * CA + (t / 2) * SA
+        z = (m * z_cel + m_peca * z_peca) / (m + m_peca)
+        tomba = math.degrees(math.atan(b2 / z))
+        quina = math.degrees(math.atan(c2.H0 / (H / 2 - b2)))
+        print(f"| {nome} | {br(tomba, 1)}° | {br(quina, 1)}° | {br(b2, 0)} mm do meio do chaveiro |")
+    print()
+    print("A ponta encosta antes de o conjunto tombar, então ele não cai de lado. Mas, com o celular "
+          "fora do centro por mais de 3 mm, ele fica apoiado na ponta, uns 2° torto. "
+          "Só o teste diz se isso incomoda.\n")
+
+
 if __name__ == "__main__":
     import c2_chaveiro_suporte as c2
     import c3_atril_mesa as c3
@@ -102,4 +125,6 @@ if __name__ == "__main__":
            f"Atril de ~59 g com centro de massa a {br(x_peca3, 1)} mm atrás do canto.")
 
     print("Toque comum (0,5 N): todos os casos acima aguentam com folga de mais de 2 vezes.\n")
-    print("O atrito não foi medido. Se escorregar na mesa, dois pezinhos de silicone resolvem.")
+    print("O atrito não foi medido. Se escorregar na mesa, dois pezinhos de silicone resolvem.\n")
+
+    tabela_lateral(c2, m2, face.Center().y)

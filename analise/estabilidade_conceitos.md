@@ -25,3 +25,16 @@ Base atrás do canto do berço: 82,0 mm (base de 132 mm, canto em y = 50). Atril
 Toque comum (0,5 N): todos os casos acima aguentam com folga de mais de 2 vezes.
 
 O atrito não foi medido. Se escorregar na mesa, dois pezinhos de silicone resolvem.
+
+## Conceito 2 de lado: a placa de 6 mm aguenta?
+
+A base do chaveiro tem 6 mm de largura e o canto do berço fica a 3 mm da mesa. Se o celular pender para um lado, ele tomba quando o centro de massa passa da borda da base. Antes disso, a ponta do celular encosta na mesa e vira um segundo apoio.
+
+| Celular | Tombaria de lado com | A ponta encosta na mesa com | Fica reto se o centro do celular estiver a até |
+|---|---|---|---|
+| 200 g, sem capa (8 mm) | 4,4° | 2,2° | 3 mm do meio do chaveiro |
+| 235 g, com capa (12 mm) | 4,2° | 2,2° | 3 mm do meio do chaveiro |
+| 171 g, sem capa (iPhone 15: 147,6 x 71,6 x 7,8 mm) | 4,6° | 2,4° | 3 mm do meio do chaveiro |
+
+A ponta encosta antes de o conjunto tombar, então ele não cai de lado. Mas, com o celular fora do centro por mais de 3 mm, ele fica apoiado na ponta, uns 2° torto. Só o teste diz se isso incomoda.
+
