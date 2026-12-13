@@ -57,7 +57,7 @@ Os modelos usam CadQuery. Rodar, por exemplo: `python3 modelos/c2_chaveiro_supor
 
 ## Clientes
 
-- `clientes/manjar_do_porto/`: placa de bancada com NFC do restaurante Manjar do Porto (frente com a logo em 4 cores e base inclinada). Guia e 3MF na pasta; ver `clientes/manjar_do_porto/LEIA.md`. Render: `node render/rodar.cjs render/cenas_manjar.cjs clientes/manjar_do_porto/prints`.
+- `clientes/manjar_do_porto/`: placa de bancada com NFC do restaurante Manjar do Porto (frente com a logo em 4 cores e base inclinada). Guia e 3MF na pasta; ver `clientes/manjar_do_porto/LEIA.md`. Render: `node render/rodar.cjs render/cenas_manjar.cjs clientes/manjar_do_porto/prints`. Rodada 2, três conceitos com relevo e fundo preto para escolher: `clientes/manjar_do_porto/CONCEITOS.md`.
 
 ## Rodar no seu computador
 
