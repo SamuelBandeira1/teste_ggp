@@ -223,6 +223,11 @@ def montar(sil, disco, placa, eixo, det, alto, amarelo_extra, moldura, cor_borda
     icone = affinity.scale(pm.icone_nfc(0, 0), 1.15, 1.15, origin=(0, 0))
     icone = affinity.translate(icone, icone_x, yi)
     na_frente = placa.buffer(1.2)
+    # o que fica alto tampa o que passa por dentro dele (o anel não atravessa o chapéu)
+    qs = list(getattr(alto["branco"], "geoms", [alto["branco"]]))
+    topo = max(qs, key=lambda q: q.centroid.y)          # o chapéu: o traço dele não fecha, usa o envoltório
+    cheio = unary_union([Polygon(q.exterior) for q in qs] + [topo.convex_hull])
+    det = {c: g.difference(cheio.buffer(SEP)) for c, g in det.items()}
     camadas = [  # (nome, cor, geometria, altura)
         ("texto_alto", nome_cor_texto, t1, H4),
         ("logo_alto", "branco", alto["branco"].difference(na_frente), H4),

@@ -50,7 +50,7 @@ module.exports = [
       subtitle: 'Contorno amarelo (2 mm), corpo preto (2 mm), louro e anéis (+1,2 mm), "Manjar", chapéu e "CARDÁPIO" (+2,4 mm).',
       footer: rodape, ...LUZ, keyPos: [-260, 80, 140],
       objects: [obj('louro')],
-      camera: { position: [-190, 60, 230], target: [-20, 20, 0], fov: 32 },
+      camera: { position: [-220, 80, 330], target: [-10, 25, 0], fov: 32 },
     },
   },
   {
