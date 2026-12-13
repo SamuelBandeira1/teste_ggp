@@ -1,5 +1,7 @@
 # Lote de 5 Bíblias: capa preta, detalhes brancos, com tag
 
+> **Desatualizado (13/12/2026).** Este arquivo usa o modelo anterior à v4, que existe só no PC do Samuel. A v3 foi impressa em 11/12 e as letras saíram quebradas; a v4 corrige as letras, tem orelhinha da argola, sai em 3 peças e não tem pausa (a tag entra na montagem). Não imprima este lote sem antes decidir entre ele e a v4.
+
 Arquivo: `producao/biblia_nfc_A1_5x_preto_branco.3mf`. São 5 peças lado a lado, já com a frente virada para a mesa. Cada peça tem as mesmas 7 partes do arquivo de 1 peça. O passo a passo completo continua em `GUIA_IMPRESSAO.md`; aqui fica só o que muda neste lote.
 
 ## Antes de começar

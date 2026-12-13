@@ -11,8 +11,8 @@ Chaveiro Bíblia NFC impresso em 3D, do Samuel: ao encostar o celular, a tag den
 Atualize esta seção ao fechar cada rodada.
 
 - A peça final está pronta para fatiar: STLs por cor e STEP em `modelos/biblia_final/`, os dois 3MF em `producao/` e o passo a passo de impressão em `producao/GUIA_IMPRESSAO.md`.
-- Lote de 5 em preto e branco, com tag, pronto para o Samuel imprimir: `producao/biblia_nfc_A1_5x_preto_branco.3mf` e `producao/LOTE_5_PRETO_BRANCO.md` (13/12/2026). As tags não devem ser gravadas antes de existir domínio.
-- Nada foi impresso e nenhuma tag foi gravada. O Bambu Studio nunca abriu os 3MF; o fatiamento foi conferido no PrusaSlicer (`analise/fatiamento.md`).
+- O repositório está atrás do PC do Samuel: lá a v3 foi impressa em 11/12 (letras quebradas) e existe uma v4 aprovada em 12/12 (letras mais grossas, orelhinha da argola, 3 peças, sem pausa). A v4 não está no repositório.
+- O lote de 5 em preto e branco do repositório (`producao/biblia_nfc_A1_5x_preto_branco.3mf`, 13/12/2026) usa o modelo anterior à v4: está desatualizado. As tags não devem ser gravadas antes de existir domínio. O Bambu Studio nunca abriu os 3MF; o fatiamento foi conferido no PrusaSlicer (`analise/fatiamento.md`).
 - Ainda não existe domínio. Sem `--dominio`, o QR do cartão aponta para `example.com`.
 - A última rodada foi um painel com 6 clientes simulados e um agente no papel de quem imprime (`docs/07-painel-de-clientes.md`). Ninguém comprou de primeira; todos travaram em "onde encosta" e "meu celular tem NFC?". Os caminhos mais fortes são o kit de igreja com logo e o presente embalado. Os clientes eram agentes, não pessoas: as faixas de preço não valem como pesquisa de mercado.
 - Os próximos passos estão no `docs/07`, nas seções "O que criar agora, em ordem" e "O que falta de cada pessoa". O primeiro depende do domínio, que o Samuel ainda não escolheu.
