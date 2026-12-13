@@ -70,7 +70,7 @@ def partes_de(pasta, nomes, prefixo):
         nomes = [n for n in nomes if n.startswith(prefixo + "_")]
     saida = []
     for n in nomes:
-        cor = n.split("_")[1]
+        cor = next(c for c in EXTRUSORA if c in n)
         saida.append((os.path.join(pasta, n + ".stl"), n, EXTRUSORA[cor]))
     return saida
 
@@ -167,10 +167,13 @@ def faixa(a, b, fmt="{:.0f}"):
 
 
 def hm(m):
-    return f"{int(m // 60)}h{int(round(m % 60)):02d}"
+    m = int(round(m))
+    return f"{m // 60}h{m % 60:02d}"
 
 
-def main():
+def main(pecas=None, saida=None):
+    global PECAS
+    PECAS = pecas or PECAS
     linhas = ["# Custo de filamento e tempo de impressão dos conceitos", "",
               "Gerado por `clientes/manjar_do_porto/fatiar_conceitos.py` com o PrusaSlicer 2.7 (perfil próximo do "
               "0,20 mm Standard do A1: 2 paredes, 15% de preenchimento). Gramas e tempo são ordem de grandeza; "
@@ -208,7 +211,7 @@ def main():
                       f"| {hm(m0)} a {hm(m1)} |")
     linhas += ["", "Fora da conta: energia, peça perdida, mão de obra, embalagem, frete, imposto e margem. "
                "O custo aqui é o piso de material, não o preço.", ""]
-    with open(os.path.join(CONC, "custo.md"), "w", encoding="utf-8") as f:
+    with open(saida or os.path.join(CONC, "custo.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(linhas))
     print("\n".join(linhas))
 
