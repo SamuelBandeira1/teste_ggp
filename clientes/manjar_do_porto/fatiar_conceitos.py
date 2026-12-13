@@ -28,7 +28,7 @@ from fatiar_prusa import CONFIG  # noqa: E402
 
 TMP = os.environ.get("FATIAR_TMP", "/tmp/fatiar_manjar")
 CONC = os.path.join(AQUI, "conceitos")
-EXTRUSORA = {"preto": 1, "branco": 2, "amarelo": 3, "cinza": 4}
+EXTRUSORA = {"preto": 1, "branco": 2, "amarelo": 3, "cinza": 4, "azul": 4}   # cinza e azul nunca vão juntos
 
 # premissas (as mesmas de analise/piso_custo.py onde existem)
 KG = (100.0, 150.0)            # R$ por kg de PLA: premissa até o Ricardo passar o preço do rolo
@@ -171,11 +171,11 @@ def hm(m):
     return f"{m // 60}h{m % 60:02d}"
 
 
-def main(pecas=None, saida=None):
+def main(pecas=None, saida=None, titulo="dos conceitos", gerador="fatiar_conceitos.py"):
     global PECAS
     PECAS = pecas or PECAS
-    linhas = ["# Custo de filamento e tempo de impressão dos conceitos", "",
-              "Gerado por `clientes/manjar_do_porto/fatiar_conceitos.py` com o PrusaSlicer 2.7 (perfil próximo do "
+    linhas = [f"# Custo de filamento e tempo de impressão {titulo}", "",
+              f"Gerado por `clientes/manjar_do_porto/{gerador}` com o PrusaSlicer 2.7 (perfil próximo do "
               "0,20 mm Standard do A1: 2 paredes, 15% de preenchimento). Gramas e tempo são ordem de grandeza; "
               "o número que vale é o do Bambu Studio.", "",
               "Premissas, até o Ricardo passar os números dele:",
@@ -188,7 +188,7 @@ def main(pecas=None, saida=None):
     resumo = []
     for rotulo, cfg in PECAS.items():
         tot = {"g": 0, "min": 0, "trocas": 0}
-        for parte in ("frente", "base"):
+        for parte in cfg:
             pasta, nomes = cfg[parte]
             ps = partes_de(pasta, nomes, parte)
             r1 = fatiar(f"{rotulo} {parte}", ps, True)
@@ -200,7 +200,7 @@ def main(pecas=None, saida=None):
             tot["min"] += r1["min"]
             tot["trocas"] += rc["trocas"]
         resumo.append((rotulo, tot))
-    linhas += ["", "## Por conjunto (frente + base)", "",
+    linhas += ["", "## Por conjunto (todas as partes)", "",
                "| Peça | Filamento com purga | Custo do filamento | + tag | Tempo de máquina |",
                "|---|---|---|---|---|"]
     for rotulo, t in resumo:
