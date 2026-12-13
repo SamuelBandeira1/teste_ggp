@@ -15,7 +15,9 @@ Formato seguido: exportador e importador do Bambu Studio (src/libslic3r/Format/b
 objeto de montagem com <components>, uma malha por parte, e Metadata/model_settings.config com
 <part id=... subtype="normal_part"> e a chave "extruder" por parte.
 
-Rodar: python3 producao/gerar_3mf_bambu.py [--paginas-douradas]
+Rodar: python3 producao/gerar_3mf_bambu.py [--paginas-douradas] [--copias N] [--detalhe-branco]
+  --copias N: N peças lado a lado na mesa, cada uma um objeto próprio (com as mesmas 7 partes).
+  --detalhe-branco: só muda o nome das partes de "dourado" para "branco"; a cor vem do rolo no slot 2.
 """
 import os
 import sys
@@ -59,15 +61,15 @@ def objeto_malha(oid, v, f):
             f'    <triangles>{ts}</triangles>\n   </mesh>\n  </object>\n')
 
 
-def gerar(saida, paginas_douradas=False):
+def gerar(saida, paginas_douradas=False, copias=1, detalhe="dourado", vao=12.0):
     partes = [(n, rot.replace("(preto)", "(dourado)"), 2) if (paginas_douradas and n == "paginas") else (n, rot, ext)
               for n, rot, ext in PARTES]
+    partes = [(n, rot.replace("(dourado)", f"({detalhe})"), ext) for n, rot, ext in partes]
     malhas = [malha(n) for n, _, _ in partes]
     todos = np.vstack([v for v, _ in malhas])
     minimo, maximo = todos.min(0), todos.max(0)
     centro = (minimo + maximo) / 2
     dx, dy = CENTRO_MESA[0] - centro[0], CENTRO_MESA[1] - centro[1]
-    id_montagem = len(partes) + 1
     hoje = date.today().isoformat()
 
     modelo = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -79,42 +81,56 @@ def gerar(saida, paginas_douradas=False):
               f' <metadata name="CreationDate">{hoje}</metadata>',
               f' <metadata name="ModificationDate">{hoje}</metadata>',
               ' <resources>']
-    corpo_xml = "".join(objeto_malha(i + 1, v, f) for i, (v, f) in enumerate(malhas))
-    comps = "".join(f'    <component objectid="{i + 1}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n'
-                    for i in range(len(partes)))
-    montagem = (f'  <object id="{id_montagem}" type="model">\n   <components>\n{comps}   </components>\n  </object>\n')
-    item = f"1 0 0 0 1 0 0 0 1 {dx:.4f} {dy:.4f} 0"
-    fim = [' </resources>', ' <build>',
-           f'  <item objectid="{id_montagem}" transform="{item}" printable="1"/>',
-           ' </build>', '</model>', '']
+    n_p = len(partes)
+    passo = (maximo[0] - minimo[0]) + vao
+    desloc = [(k - (copias - 1) / 2) * passo for k in range(copias)]
+    # cada cópia tem as próprias malhas e o próprio objeto de montagem, como o Bambu Studio salva
+    corpo_xml, montagem, ids, comps_de = "", "", [], []
+    for k in range(copias):
+        base = k * (n_p + 1)
+        corpo_xml += "".join(objeto_malha(base + i + 1, v, f) for i, (v, f) in enumerate(malhas))
+        oid = base + n_p + 1
+        cs = [base + i + 1 for i in range(n_p)]
+        comps = "".join(f'    <component objectid="{c}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n' for c in cs)
+        montagem += f'  <object id="{oid}" type="model">\n   <components>\n{comps}   </components>\n  </object>\n'
+        ids.append(oid)
+        comps_de.append(cs)
+    itens = [f"1 0 0 0 1 0 0 0 1 {dx + d:.4f} {dy:.4f} 0" for d in desloc]
+    fim = [' </resources>', ' <build>'] + \
+          [f'  <item objectid="{oid}" transform="{it}" printable="1"/>' for oid, it in zip(ids, itens)] + \
+          [' </build>', '</model>', '']
     texto_modelo = "\n".join(modelo) + "\n" + corpo_xml + montagem + "\n".join(fim)
 
-    cfg = ['<?xml version="1.0" encoding="UTF-8"?>', '<config>', f'  <object id="{id_montagem}">',
-           '    <metadata key="name" value="biblia_nfc"/>',
-           '    <metadata key="extruder" value="1"/>',
-           f'    <metadata face_count="{sum(len(f) for _, f in malhas)}"/>']
-    for i, ((nome, rotulo, ext), (v, f)) in enumerate(zip(partes, malhas)):
-        cfg += [f'    <part id="{i + 1}" subtype="normal_part">',
-                f'      <metadata key="name" value="{rotulo}"/>',
-                '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>',
-                f'      <metadata key="extruder" value="{ext}"/>',
-                f'      <mesh_stat face_count="{len(f)}" edges_fixed="0" degenerate_facets="0" facets_removed="0" '
-                'facets_reversed="0" backwards_edges="0"/>',
-                '    </part>']
-    cfg += ['  </object>', '  <plate>',
+    cfg = ['<?xml version="1.0" encoding="UTF-8"?>', '<config>']
+    for k, oid in enumerate(ids):
+        nome_obj = "biblia_nfc" if copias == 1 else f"biblia_nfc_{k + 1}"
+        cfg += [f'  <object id="{oid}">',
+                f'    <metadata key="name" value="{nome_obj}"/>',
+                '    <metadata key="extruder" value="1"/>',
+                f'    <metadata face_count="{sum(len(f) for _, f in malhas)}"/>']
+        for i, ((nome, rotulo, ext), (v, f)) in enumerate(zip(partes, malhas)):
+            cfg += [f'    <part id="{comps_de[k][i]}" subtype="normal_part">',
+                    f'      <metadata key="name" value="{rotulo}"/>',
+                    '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>',
+                    f'      <metadata key="extruder" value="{ext}"/>',
+                    f'      <mesh_stat face_count="{len(f)}" edges_fixed="0" degenerate_facets="0" facets_removed="0" '
+                    'facets_reversed="0" backwards_edges="0"/>',
+                    '    </part>']
+        cfg += ['  </object>']
+    cfg += ['  <plate>',
             '    <metadata key="plater_id" value="1"/>',
             '    <metadata key="plater_name" value=""/>',
-            '    <metadata key="locked" value="false"/>',
-            '    <model_instance>',
-            f'      <metadata key="object_id" value="{id_montagem}"/>',
-            '      <metadata key="instance_id" value="0"/>',
-            '      <metadata key="identify_id" value="101"/>',
-            '    </model_instance>',
-            '  </plate>',
-            '  <assemble>',
-            f'   <assemble_item object_id="{id_montagem}" instance_id="0" transform="{item}" offset="0 0 0" />',
-            '  </assemble>',
-            '</config>', '']
+            '    <metadata key="locked" value="false"/>']
+    for k, oid in enumerate(ids):
+        cfg += ['    <model_instance>',
+                f'      <metadata key="object_id" value="{oid}"/>',
+                '      <metadata key="instance_id" value="0"/>',
+                f'      <metadata key="identify_id" value="{101 + k}"/>',
+                '    </model_instance>']
+    cfg += ['  </plate>', '  <assemble>']
+    cfg += [f'   <assemble_item object_id="{oid}" instance_id="0" transform="{it}" offset="0 0 0" />'
+            for oid, it in zip(ids, itens)]
+    cfg += ['  </assemble>', '</config>', '']
 
     tipos = ('<?xml version="1.0" encoding="UTF-8"?>\n'
              '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n'
@@ -143,26 +159,37 @@ def conferir(caminho):
         modelo = ET.fromstring(z.read("3D/3dmodel.model"))
         cfg = ET.fromstring(z.read("Metadata/model_settings.config"))
     objs = {o.get("id"): o for o in modelo.find("m:resources", ns).findall("m:object", ns)}
-    item = modelo.find("m:build", ns).find("m:item", ns)
-    montagem = objs[item.get("objectid")]
-    comps = [c.get("objectid") for c in montagem.find("m:components", ns).findall("m:component", ns)]
-    obj_cfg = cfg.find("object")
-    assert obj_cfg.get("id") == item.get("objectid"), "id do objeto no config não bate com o build"
+    itens = modelo.find("m:build", ns).findall("m:item", ns)
+    obj_cfgs = {o.get("id"): o for o in cfg.findall("object")}
     saida = []
-    for c, part in zip(comps, obj_cfg.findall("part")):
-        assert part.get("id") == c, "parte fora de ordem"
-        malha_xml = objs[c].find("m:mesh", ns)
-        n_tri = len(malha_xml.find("m:triangles", ns))
-        meta = {m.get("key"): m.get("value") for m in part.findall("metadata")}
-        assert int(part.find("mesh_stat").get("face_count")) == n_tri
-        saida.append((meta["name"], meta["extruder"], n_tri))
+    for item in itens:
+        montagem = objs[item.get("objectid")]
+        comps = [c.get("objectid") for c in montagem.find("m:components", ns).findall("m:component", ns)]
+        obj_cfg = obj_cfgs.get(item.get("objectid"))
+        assert obj_cfg is not None, "objeto do build sem config"
+        for c, part in zip(comps, obj_cfg.findall("part")):
+            assert part.get("id") == c, "parte fora de ordem"
+            malha_xml = objs[c].find("m:mesh", ns)
+            n_tri = len(malha_xml.find("m:triangles", ns))
+            meta = {m.get("key"): m.get("value") for m in part.findall("metadata")}
+            assert int(part.find("mesh_stat").get("face_count")) == n_tri
+            if item is itens[0]:
+                saida.append((meta["name"], meta["extruder"], n_tri))
+    assert len(cfg.find("plate").findall("model_instance")) == len(itens), "placa sem todas as cópias"
     return saida
 
 
 if __name__ == "__main__":
     dourada = "--paginas-douradas" in sys.argv
-    nome = "biblia_nfc_A1_paginas_douradas.3mf" if dourada else "biblia_nfc_A1.3mf"
-    caminho, partes, tamanho = gerar(os.path.join(AQUI, nome), paginas_douradas=dourada)
-    print(caminho, f"{os.path.getsize(caminho) / 1e6:.1f} MB", "peça", np.round(tamanho, 2))
+    copias = int(sys.argv[sys.argv.index("--copias") + 1]) if "--copias" in sys.argv else 1
+    detalhe = "branco" if "--detalhe-branco" in sys.argv else "dourado"
+    nome = "biblia_nfc_A1_paginas_douradas" if dourada else "biblia_nfc_A1"
+    if copias > 1:
+        nome += f"_{copias}x"
+    if detalhe == "branco":
+        nome += "_preto_branco"
+    caminho, partes, tamanho = gerar(os.path.join(AQUI, nome + ".3mf"), paginas_douradas=dourada,
+                                     copias=copias, detalhe=detalhe)
+    print(caminho, f"{os.path.getsize(caminho) / 1e6:.1f} MB", "peça", np.round(tamanho, 2), f"{copias} cópia(s)")
     for nome_p, ext, n in conferir(caminho):
         print(f"  {nome_p:38s} filamento {ext}  {n} triângulos")

@@ -3,7 +3,7 @@ Piso de custo da Bíblia NFC e quanto sobra em cada faixa de preço do painel de
 
 O piso só tem a tag e o filamento da peça. Ficam de fora a argola, o cartão e o saquinho, a purga,
 a peça perdida, a energia, a mão de obra, o imposto, o frete e a comissão, que dependem dos números
-do Ricardo e do Matheus. Por isso a "sobra" desta conta ainda tem que pagar tudo isso.
+do Samuel e do Matheus. Por isso a "sobra" desta conta ainda tem que pagar tudo isso.
 
 Rodar: python3 analise/piso_custo.py  ->  analise/piso_custo.md
 """
@@ -13,7 +13,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 TAG = 239.90 / 100            # R$ por tag: NTAG213 de 25 mm, pacote de 100 na Kabum (consulta de 09/12/2026)
 GRAMAS = (5.2, 5.5)           # g por peça, PrusaSlicer, sem purga (analise/fatiamento.md)
-KG = (100.0, 150.0)           # R$ por kg de PLA: premissa, até o Ricardo passar o preço do rolo
+KG = (100.0, 150.0)           # R$ por kg de PLA: premissa, até conferir o preço do rolo
 
 # faixas de preço por unidade que cada pessoa simulada deu (validacao/painel_clientes/respostas/)
 FAIXAS = [

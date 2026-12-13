@@ -38,7 +38,7 @@ O leme e o cubo são impressos deitados, numa cor só, e podem ir na mesma mesa 
 - O pedestal mais alto passou de 105 para 117 g. Continua sendo metade do material.
 - O leme que gira troca pouco de cor, mas tem duas peças a mais e um passo de montagem com cola.
 
-Detalhes em `rodada4/custo.md`. Fatiado no PrusaSlicer, com as premissas de antes: PLA de R$ 100 a R$ 150 o kg, e de 0,2 a 0,7 g e de 0,75 a 1,5 min por troca de cor, até o Ricardo passar o número do Bambu Studio.
+Detalhes em `rodada4/custo.md`. Fatiado no PrusaSlicer, com as premissas de antes: PLA de R$ 100 a R$ 150 o kg, e de 0,2 a 0,7 g e de 0,75 a 1,5 min por troca de cor, até sair o número do Bambu Studio.
 
 ## O que foi conferido
 

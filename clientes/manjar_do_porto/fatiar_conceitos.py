@@ -6,7 +6,7 @@ Cada peça é fatiada duas vezes:
 - toda numa cor só: dá gramas e tempo da peça sem nenhuma troca;
 - com as cores de verdade: dá o número de trocas de cor.
 A purga e o tempo de cada troca no A1 com AMS lite não saem do PrusaSlicer (ele simula outro
-sistema). Entram como premissa, até o Ricardo passar o número do Bambu Studio.
+sistema). Entram como premissa, até sair o número do Bambu Studio.
 
 Rodar depois de conceitos.py: python3 clientes/manjar_do_porto/fatiar_conceitos.py
 Saída: clientes/manjar_do_porto/conceitos/custo.md
@@ -31,7 +31,7 @@ CONC = os.path.join(AQUI, "conceitos")
 EXTRUSORA = {"preto": 1, "branco": 2, "amarelo": 3, "cinza": 4, "azul": 4}   # cinza e azul nunca vão juntos
 
 # premissas (as mesmas de analise/piso_custo.py onde existem)
-KG = (100.0, 150.0)            # R$ por kg de PLA: premissa até o Ricardo passar o preço do rolo
+KG = (100.0, 150.0)            # R$ por kg de PLA: premissa até conferir o preço do rolo
 TAG = 239.90 / 100             # NTAG213 de 25 mm, pacote de 100 na Kabum (consulta de 09/12/2026)
 PURGA_G = (0.2, 0.7)           # g por troca de cor no A1: premissa, confirmar no Bambu Studio
 TROCA_MIN = (0.75, 1.5)        # min por troca de cor no A1 com AMS lite: premissa, confirmar
@@ -178,7 +178,7 @@ def main(pecas=None, saida=None, titulo="dos conceitos", gerador="fatiar_conceit
               f"Gerado por `clientes/manjar_do_porto/{gerador}` com o PrusaSlicer 2.7 (perfil próximo do "
               "0,20 mm Standard do A1: 2 paredes, 15% de preenchimento). Gramas e tempo são ordem de grandeza; "
               "o número que vale é o do Bambu Studio.", "",
-              "Premissas, até o Ricardo passar os números dele:",
+              "Premissas, até sair o número do Bambu Studio:",
               f"- PLA de R$ {KG[0]:.0f} a R$ {KG[1]:.0f} o kg (a mesma de `analise/piso_custo.py`).",
               f"- Cada troca de cor no A1 com AMS lite: {faixa(*PURGA_G, '{:.1f}')} g de purga e "
               f"{faixa(*TROCA_MIN, '{:.2f}')} min.",

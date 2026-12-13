@@ -10,11 +10,12 @@ Trabalho sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alterna
 - `docs/04-validacao-c2-e-aposta.md`: o C2 comparado com cada falha do seu modelo, o que ainda não está validado e a aposta de produto, com o teste que a confirma ou derruba.
 - `docs/05-biblia-final.md`: a Bíblia NFC final, o que mudou em relação à sua peça, como ela é feita, o que foi conferido e o que falta testar.
 - `docs/06-conselho-biblia-final.md`: conselho crítico da versão final, com os achados e o que foi corrigido.
-- `docs/07-painel-de-clientes.md`: painel com 6 clientes simulados e o Ricardo lendo o guia, preço contra custo, o que mudou, o que criar e o teste com gente de verdade.
+- `docs/07-painel-de-clientes.md`: painel com 6 clientes simulados e um impressor simulado lendo o guia, preço contra custo, o que mudou, o que criar e o teste com gente de verdade.
 
 ## Produção
 
-- `producao/GUIA_IMPRESSAO.md`: passo a passo no Bambu Studio para o Ricardo, teste da primeira peça e plano B.
+- `producao/LOTE_5_PRETO_BRANCO.md`: lote de 5 com capa preta e detalhes brancos, com o 3MF `biblia_nfc_A1_5x_preto_branco.3mf` (gerado com `python3 producao/gerar_3mf_bambu.py --copias 5 --detalhe-branco`).
+- `producao/GUIA_IMPRESSAO.md`: passo a passo no Bambu Studio, teste da primeira peça e plano B.
 - `producao/biblia_nfc_A1.3mf`: Bíblia NFC com as 7 partes já ligadas ao filamento 1 (preto) ou 2 (dourado). `producao/biblia_nfc_A1_paginas_douradas.3mf`: variação com páginas douradas.
 - `producao/gerar_3mf_bambu.py`: gera os dois 3MF a partir das STLs (`python3 producao/gerar_3mf_bambu.py` e `--paginas-douradas`).
 
@@ -22,7 +23,7 @@ Trabalho sobre o chaveiro com NFC (suporte de celular, apontador, NFC) e alterna
 
 - `pagina_nfc/`: a página que a tag abre, sem app: Palavra de hoje, lembrança de evento e igreja, com opções por lote em `lotes.json`. Com o servidor local ligado, abra `http://127.0.0.1:8765/pagina_nfc/?l=dia`, `?l=batizado-miguel`, `?l=celula-natal` ou `?l=igreja-vida-nova`. `node pagina_nfc/fotografar.cjs` refaz os prints. Detalhes em `pagina_nfc/LEIA.md`.
 - `embalagem/`: cartão de 60 × 90 mm que vai no saquinho com o chaveiro (onde encostar, 3 passos, QR para quem não tem NFC). Gera PDF e prévia; ver `embalagem/LEIA.md`.
-- `validacao/painel_clientes/`: roteiro do painel e as respostas de cada cliente simulado e do Ricardo, sem edição.
+- `validacao/painel_clientes/`: roteiro do painel e as respostas de cada cliente simulado e do impressor simulado, sem edição.
 
 ## Modelos
 

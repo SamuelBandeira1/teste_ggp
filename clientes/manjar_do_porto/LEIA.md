@@ -9,7 +9,7 @@ Placa de bancada com a logo do restaurante e NFC. São duas peças: a frente bra
 - `stl/`: uma STL por cor. `stl/montada_so_para_render/` só serve para o render.
 - `placa_manjar.py` gera as STLs a partir de `logo_original.jpg`; `gerar_3mf.py` monta os 3MF. Medidas e textos ficam no topo do `placa_manjar.py`.
 
-## Como imprimir (Ricardo)
+## Como imprimir
 
 1. **Frente:** abra o 3MF no Bambu Studio e confira os 4 filamentos na ordem acima. Use a placa texturizada, camada de 0,2 mm e nenhum suporte. A cor fica só nas 3 primeiras camadas (0,6 mm); depois disso a frente é só branco, então quase toda a purga acontece no começo.
 2. **Base:** preto, sem suporte. O rasgo fica para cima.

@@ -46,7 +46,7 @@ A tag fica presa dentro da peça, atrás do ícone do celular. A impressão paus
 
 A frente pesa de 80 a 90 g e leva cerca de 3h; o pedestal pesa 105 g e leva cerca de 2h. Para comparar: o medalhão da rodada 2 dava 116 a 125 g e 3h. Como cada cor fica numa faixa de altura, a frente troca de cor só 8 vezes, menos que o medalhão (16). O pedestal é mais da metade do material: se precisar baratear, dá para fazê-lo oco por baixo.
 
-Detalhes em `trofeus/custo.md`. Fatiado no PrusaSlicer, com as mesmas premissas da rodada 2: PLA de R$ 100 a R$ 150 o kg, e de 0,2 a 0,7 g e de 0,75 a 1,5 min por troca de cor, até o Ricardo passar o número do Bambu Studio.
+Detalhes em `trofeus/custo.md`. Fatiado no PrusaSlicer, com as mesmas premissas da rodada 2: PLA de R$ 100 a R$ 150 o kg, e de 0,2 a 0,7 g e de 0,75 a 1,5 min por troca de cor, até sair o número do Bambu Studio.
 
 ## O que foi conferido
 

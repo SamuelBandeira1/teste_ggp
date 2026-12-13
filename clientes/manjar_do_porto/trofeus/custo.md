@@ -2,7 +2,7 @@
 
 Gerado por `clientes/manjar_do_porto/fatiar_trofeus.py` com o PrusaSlicer 2.7 (perfil próximo do 0,20 mm Standard do A1: 2 paredes, 15% de preenchimento). Gramas e tempo são ordem de grandeza; o número que vale é o do Bambu Studio.
 
-Premissas, até o Ricardo passar os números dele:
+Premissas, até sair o número do Bambu Studio:
 - PLA de R$ 100 a R$ 150 o kg (a mesma de `analise/piso_custo.py`).
 - Cada troca de cor no A1 com AMS lite: 0,2 a 0,7 g de purga e 0,75 a 1,50 min.
 - Tag NTAG213: R$ 2,40.

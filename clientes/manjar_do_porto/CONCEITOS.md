@@ -19,7 +19,7 @@ Prints em `conceitos/prints/`. Medidas conferidas em `conceitos/medidas.md`; cus
 
 ## Custo de material e tempo de máquina
 
-Fatiado no PrusaSlicer (o Bambu Studio não roda aqui). Purga e tempo por troca de cor são premissa até o Ricardo passar o número do Bambu Studio: 0,2 a 0,7 g e 0,75 a 1,5 min por troca. PLA de R$ 100 a R$ 150 o kg.
+Fatiado no PrusaSlicer (o Bambu Studio não roda aqui). Purga e tempo por troca de cor são premissa até sair o número do Bambu Studio: 0,2 a 0,7 g e 0,75 a 1,5 min por troca. PLA de R$ 100 a R$ 150 o kg.
 
 | Conjunto (frente + base) | Trocas de cor | Filamento com purga | Filamento + tag | Tempo de máquina |
 |---|---|---|---|---|

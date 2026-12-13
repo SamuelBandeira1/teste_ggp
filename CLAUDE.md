@@ -4,16 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## O projeto
 
-Chaveiro Bíblia NFC impresso em 3D, do Samuel: ao encostar o celular, a tag dentro da peça abre uma página com um versículo. O Ricardo Dias imprime numa Bambu Lab A1 Combo com AMS lite, o Matheus cuida dos leads e o Vitu, do Instagram. O repositório inteiro está em português. O `README.md` descreve cada pasta, e `docs/01` a `docs/07` contam as rodadas em ordem.
+Chaveiro Bíblia NFC impresso em 3D, do Samuel: ao encostar o celular, a tag dentro da peça abre uma página com um versículo. O Samuel imprime numa Bambu Lab A1 Combo com AMS lite que fica com ele, o Matheus cuida dos leads e o Vitu, do Instagram. O repositório inteiro está em português. O `README.md` descreve cada pasta, e `docs/01` a `docs/07` contam as rodadas em ordem.
 
 ## Onde o trabalho parou (09/12/2026)
 
 Atualize esta seção ao fechar cada rodada.
 
-- A peça final está pronta para fatiar: STLs por cor e STEP em `modelos/biblia_final/`, os dois 3MF em `producao/` e o passo a passo do Ricardo em `producao/GUIA_IMPRESSAO.md`.
+- A peça final está pronta para fatiar: STLs por cor e STEP em `modelos/biblia_final/`, os dois 3MF em `producao/` e o passo a passo de impressão em `producao/GUIA_IMPRESSAO.md`.
+- Lote de 5 em preto e branco, com tag, pronto para o Samuel imprimir: `producao/biblia_nfc_A1_5x_preto_branco.3mf` e `producao/LOTE_5_PRETO_BRANCO.md` (13/12/2026). As tags não devem ser gravadas antes de existir domínio.
 - Nada foi impresso e nenhuma tag foi gravada. O Bambu Studio nunca abriu os 3MF; o fatiamento foi conferido no PrusaSlicer (`analise/fatiamento.md`).
 - Ainda não existe domínio. Sem `--dominio`, o QR do cartão aponta para `example.com`.
-- A última rodada foi um painel com 6 clientes simulados e um agente no papel do Ricardo (`docs/07-painel-de-clientes.md`). Ninguém comprou de primeira; todos travaram em "onde encosta" e "meu celular tem NFC?". Os caminhos mais fortes são o kit de igreja com logo e o presente embalado. Os clientes eram agentes, não pessoas: as faixas de preço não valem como pesquisa de mercado.
+- A última rodada foi um painel com 6 clientes simulados e um agente no papel de quem imprime (`docs/07-painel-de-clientes.md`). Ninguém comprou de primeira; todos travaram em "onde encosta" e "meu celular tem NFC?". Os caminhos mais fortes são o kit de igreja com logo e o presente embalado. Os clientes eram agentes, não pessoas: as faixas de preço não valem como pesquisa de mercado.
 - Os próximos passos estão no `docs/07`, nas seções "O que criar agora, em ordem" e "O que falta de cada pessoa". O primeiro depende do domínio, que o Samuel ainda não escolheu.
 
 ## Como as partes se ligam
@@ -56,7 +57,7 @@ Não há teste automatizado. A conferência é rodar o script e ler a saída: ca
 - Medida de geometria sai do modelo (parâmetro ou medição no CadQuery), nunca do render. A tag do render tem 0,2 mm; o bolso real vai de 1,0 a 1,4 mm de altura na impressão.
 - Tag de no máximo 0,4 mm de espessura. A pausa para pôr a tag é na camada 8 (1,60 mm).
 - Toda faixa afirmada num documento, como a das argolas que cabem no canal, precisa das pontas calculadas. Para argolas, em `analise/canal_argola.py`.
-- Número dado por agente (cliente simulado, "Ricardo") se confere no modelo antes de mudar a peça.
+- Número dado por agente (cliente simulado, impressor simulado) se confere no modelo antes de mudar a peça.
 - Contagem ou citação de cliente do painel sai de busca em `validacao/painel_clientes/respostas/`, não de memória.
 - A Bíblia Livre tem licença CC BY 3.0 Brasil. Licença se confere na página da fonte.
 - A cor da peça e do cartão segue a ocasião: batizado e lembrança em claro (creme com azul), não em preto.

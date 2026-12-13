@@ -1,6 +1,6 @@
 # Guia de impressão: chaveiro Bíblia NFC no A1 Combo
 
-Para o Ricardo. A peça mede 31 × 42 × 8 mm por fora, é preta com detalhes dourados e imprime com a frente virada para a placa texturizada. Cada placa tem uma pausa para colocar as tags NFC. A argola vai no canto de cima, do lado da lombada: entra por uma boca na lombada e sai por outra na cabeça do livro.
+Para quem imprime. A peça mede 31 × 42 × 8 mm por fora, é preta com detalhes dourados e imprime com a frente virada para a placa texturizada. Cada placa tem uma pausa para colocar as tags NFC. A argola vai no canto de cima, do lado da lombada: entra por uma boca na lombada e sai por outra na cabeça do livro.
 
 O que já foi conferido sem imprimir: as malhas estão fechadas, as partes de cor não se sobrepõem, o fatiamento no PrusaSlicer mostra as letras inteiras, a pausa na camada certa e as pontes, e a conta do canal diz quais argolas cabem. O Bambu Studio não roda no computador onde a peça foi feita: ninguém fatiou este arquivo no Bambu ainda, e os tempos deste guia são do PrusaSlicer, só como estimativa. O que falta é fatiar no Bambu, imprimir a primeira peça e fazer os testes da seção "Primeira peça".
 
@@ -56,7 +56,7 @@ Imprima 1 peça com 1 tag, seguindo o passo a passo, e confira:
 | Argola | Entra em menos de 1 minuto. Um puxão forte com a mão não trinca o canto do livro. |
 | NFC | Lê pela frente e pelo verso com o celular dentro da capinha, em pelo menos 2 celulares (1 iPhone e 1 Android, se tiver). Repita com um molho de chaves pendurado na argola. |
 
-Mande para o Samuel uma foto da frente com luz de lado e o resultado de cada linha antes de produzir em quantidade.
+Tire uma foto da frente com luz de lado e anote o resultado de cada linha antes de produzir em quantidade.
 
 ## Números de referência
 
@@ -76,7 +76,7 @@ Outras cores: é o mesmo arquivo. Troque o rolo do filamento 1 (capa e páginas)
 ## Se der errado
 
 - **O 3MF abre sem as cores ou com peças soltas.** Use o plano B: importe de uma vez as 7 STLs de `modelos/biblia_final/` (sem as duas "so_para_render"). Quando o Bambu Studio perguntar se quer carregar como um objeto só com várias partes, responda sim. Depois ponha o filamento 2 nas 4 partes douradas: moldura, título e cruz da frente e símbolo NFC do verso.
-- **Letra falhando na frente.** Limpe a placa e confira a primeira camada. Se continuar, mande foto para o Samuel.
+- **Letra falhando na frente.** Limpe a placa e confira a primeira camada. Se continuar, tire foto e traga para ajustar o modelo.
 - **Bico arrastou a tag.** A tag era grossa demais ou ficou com a borda levantada. Use tag mais fina (até 0,4 mm, medida no chip) e aperte bem o adesivo. A peça daquela tag está perdida; as outras da placa seguem.
-- **NFC não lê pelo verso.** A tag fica a 1 mm da frente e a uns 6,5 mm do verso, por causa da pausa cedo. Anote celular e capinha e avise o Samuel: dá para passar o bolso para o meio da peça, e aí a pausa vai para a metade da impressão.
-- **Argola não entra ou fica folgada.** Meça a argola (diâmetro externo e espessura do fio) e mande para o Samuel. O canal é um parâmetro do modelo e muda rápido.
+- **NFC não lê pelo verso.** A tag fica a 1 mm da frente e a uns 6,5 mm do verso, por causa da pausa cedo. Anote celular e capinha: dá para passar o bolso para o meio da peça, e aí a pausa vai para a metade da impressão.
+- **Argola não entra ou fica folgada.** Meça a argola (diâmetro externo e espessura do fio) e traga a medida. O canal é um parâmetro do modelo e muda rápido.
